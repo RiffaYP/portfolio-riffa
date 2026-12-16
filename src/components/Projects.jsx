@@ -247,21 +247,17 @@ export default function Projects() {
             const hasRepo = !!project.repo;
             const hasVideo = !!project.video;
             const hasLive = !!project.live;
-            const hasLink = hasRepo || hasVideo || hasLive;
-            const CardComponent = hasLink ? 'a' : 'div';
-            const cardProps = hasLink
-              ? {
-                  href: project.live || project.repo || project.video,
-                  target: '_blank',
-                  rel: 'noopener noreferrer',
-                }
-              : {};
+            const primaryUrl = project.live || project.repo || project.video;
+            const githubIcon = (
+              <svg viewBox="0 0 24 24" className="w-4.5 h-4.5 fill-current" aria-hidden="true">
+                <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.137 20.162 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
+              </svg>
+            );
 
             return (
-              <CardComponent
+              <article
                 key={project.id}
-                {...cardProps}
-                className={`p-6 rounded-3xl bg-gray-50 dark:bg-dark-card border border-gray-200 dark:border-gray-800 shadow-xl flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl ${project.glowClass} group ${hasLink ? 'cursor-pointer' : ''}`}
+                className={`p-6 rounded-3xl bg-gray-50 dark:bg-dark-card border border-gray-200 dark:border-gray-800 shadow-xl flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl ${project.glowClass} group`}
               >
                 <div>
                   {/* Illustration Frame */}
@@ -280,7 +276,18 @@ export default function Projects() {
                   </div>
 
                   <h3 className="text-xl font-bold font-heading text-gray-900 dark:text-white mb-2">
-                    {project.title}
+                    {primaryUrl ? (
+                      <a
+                        href={primaryUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-emerald-600 dark:hover:text-cyan-400 transition-colors rounded-sm"
+                      >
+                        {project.title}
+                      </a>
+                    ) : (
+                      project.title
+                    )}
                   </h3>
                   
                   <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
@@ -298,43 +305,77 @@ export default function Projects() {
                     ))}
                   </div>
 
-                  <div className="flex items-center justify-between pt-4 border-t border-gray-200 dark:border-gray-800">
-                    {hasLive ? (
+                  <div className="flex items-center justify-between gap-3 pt-4 border-t border-gray-200 dark:border-gray-800">
+                    {hasLive && hasRepo ? (
+                      <>
+                        <a
+                          href={project.repo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-600 hover:text-emerald-600 dark:text-gray-300 dark:hover:text-cyan-400 transition-colors rounded-lg py-1"
+                        >
+                          {githubIcon}
+                          <span>GitHub</span>
+                        </a>
+                        <a
+                          href={project.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-4 py-2 text-xs font-bold rounded-xl bg-gray-900 hover:bg-emerald-600 dark:bg-gray-800 dark:hover:bg-cyan-600 text-white transition-colors duration-300 inline-flex items-center gap-1.5"
+                        >
+                          Buka Website
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      </>
+                    ) : hasLive ? (
                       <>
                         <div className="text-sm font-semibold flex items-center gap-1.5 text-gray-600 dark:text-gray-400">
                           <ExternalLink className="w-4 h-4" />
                           <span>Demo Langsung</span>
                         </div>
-                        <div className="px-4 py-2 text-xs font-bold rounded-xl bg-gray-900 group-hover:bg-emerald-600 dark:bg-gray-800 dark:group-hover:bg-cyan-600 text-white transition-colors duration-300 flex items-center gap-1">
+                        <a
+                          href={project.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-4 py-2 text-xs font-bold rounded-xl bg-gray-900 hover:bg-emerald-600 dark:bg-gray-800 dark:hover:bg-cyan-600 text-white transition-colors duration-300 inline-flex items-center gap-1.5"
+                        >
                           Buka Website
                           <ExternalLink className="w-3.5 h-3.5" />
-                        </div>
+                        </a>
                       </>
                     ) : hasRepo ? (
                       <>
-                        <div className="text-sm font-semibold flex items-center gap-1.5 text-gray-600 hover:text-emerald-500 dark:text-gray-400 dark:hover:text-cyan-400 transition-colors">
-                          <svg viewBox="0 0 24 24" className="w-4.5 h-4.5 fill-current" aria-hidden="true">
-                            <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.137 20.162 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
-                          </svg>
+                        <div className="text-sm font-semibold flex items-center gap-1.5 text-gray-600 dark:text-gray-400">
+                          {githubIcon}
                           <span>GitHub</span>
                         </div>
 
-                        <div className="px-4 py-2 text-xs font-bold rounded-xl bg-gray-900 group-hover:bg-emerald-600 dark:bg-gray-800 dark:group-hover:bg-cyan-600 text-white transition-colors duration-300 flex items-center gap-1">
+                        <a
+                          href={project.repo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-4 py-2 text-xs font-bold rounded-xl bg-gray-900 hover:bg-emerald-600 dark:bg-gray-800 dark:hover:bg-cyan-600 text-white transition-colors duration-300 inline-flex items-center gap-1.5"
+                        >
                           Lihat Repositori
                           <ExternalLink className="w-3.5 h-3.5" />
-                        </div>
+                        </a>
                       </>
                     ) : hasVideo ? (
                       <>
-                        <div className="text-sm font-semibold flex items-center gap-1.5 text-red-600 hover:text-red-500 dark:text-red-400 dark:hover:text-red-300 transition-colors">
+                        <div className="text-sm font-semibold flex items-center gap-1.5 text-red-600 dark:text-red-400">
                           <Video className="w-4.5 h-4.5 text-red-500" />
                           <span>Demo Video</span>
                         </div>
 
-                        <div className="px-4 py-2 text-xs font-bold rounded-xl bg-gray-900 group-hover:bg-indigo-600 dark:bg-gray-800 dark:group-hover:bg-indigo-650 text-white transition-colors duration-300 flex items-center gap-1">
+                        <a
+                          href={project.video}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-4 py-2 text-xs font-bold rounded-xl bg-gray-900 hover:bg-indigo-600 dark:bg-gray-800 dark:hover:bg-indigo-600 text-white transition-colors duration-300 inline-flex items-center gap-1.5"
+                        >
                           Tonton Demo Proyek
                           <ExternalLink className="w-3.5 h-3.5" />
-                        </div>
+                        </a>
                       </>
                     ) : (
                       <>
@@ -350,7 +391,7 @@ export default function Projects() {
                     )}
                   </div>
                 </div>
-              </CardComponent>
+              </article>
             );
           })}
         </div>
