@@ -1,0 +1,277 @@
+export const PROFILE = {
+  name: 'Riffa Yudika Permana',
+  brand: 'RiffaYP',
+  initials: 'RY',
+  email: 'riffa06permana@gmail.com',
+  githubUrl: 'https://github.com/RiffaYP',
+  githubLabel: 'github.com/RiffaYP',
+  cvUrl: '/Riffa%20Yudika%20Permana_CV.pdf',
+  location: 'Bandar Lampung, Indonesia',
+  campusAddress: 'Universitas Lampung, Jalan Prof. Dr. Ir. Sumantri Brojonegoro No. 1.',
+};
+
+export const NAV_LINKS = [
+  { name: 'Home', href: '#home' },
+  { name: 'About', href: '#about' },
+  { name: 'Skills', href: '#skills' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Experience', href: '#experience' },
+  { name: 'Education', href: '#education' },
+  { name: 'Contact', href: '#contact' },
+];
+
+export const ABOUT_INTERESTS = [
+  {
+    iconKey: 'code',
+    title: 'Pemrograman & Software',
+    desc: 'Sangat tertarik memecahkan masalah menggunakan algoritma efisien di C++, Java, Python, PHP, dan JavaScript.',
+  },
+  {
+    iconKey: 'database',
+    title: 'Basis Data (DBMS)',
+    desc: 'Memiliki pemahaman dalam perancangan skema relasional, normalisasi data, dan manajemen query menggunakan MySQL/MariaDB.',
+  },
+  {
+    iconKey: 'cpu',
+    title: 'Sistem Operasi & Komputer',
+    desc: 'Terbiasa menggunakan Linux (Ubuntu), mengelola file system, memahami proses, threading, memori, dan otomasi shell script.',
+  },
+  {
+    iconKey: 'brain',
+    title: 'Kecerdasan Buatan (AI)',
+    desc: 'Tertarik mempelajari dasar-dasar machine learning, pemrosesan logika komputasi, dan simulasi otomata.',
+  },
+];
+
+export const SKILL_CATEGORIES = [
+  {
+    title: 'Bahasa Pemrograman',
+    iconKey: 'code',
+    colorClass: 'border-emerald-500/20 dark:border-emerald-500/10 hover:border-emerald-500/40',
+    iconBgClass: 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
+    itemBorderClass: 'border-emerald-500/20 hover:border-emerald-500/50 hover:shadow-emerald-500/5',
+    chevronColorClass: 'text-emerald-500 dark:text-emerald-400',
+    skills: [
+      { name: 'C++ (C++17)', desc: 'Pemrograman Dasar, Struktur Data & Game 3D' },
+      { name: 'Java', desc: 'Pemrograman Berorientasi Objek (OOP)' },
+      { name: 'Python', desc: 'Analisis Data & Dasar AI/Scripting' },
+      { name: 'PHP', desc: 'Pengembangan Aplikasi Web Dinamis' },
+      { name: 'JavaScript (ES6+)', desc: 'Web Interaktif, Canvas 2D/3D & SPA Modern' },
+    ],
+  },
+  {
+    title: 'Framework & Library',
+    iconKey: 'wrench',
+    colorClass: 'border-cyan-500/20 dark:border-cyan-500/10 hover:border-cyan-500/40',
+    iconBgClass: 'bg-cyan-50 dark:bg-cyan-500/10 text-cyan-600 dark:text-cyan-400',
+    itemBorderClass: 'border-cyan-500/20 hover:border-cyan-500/50 hover:shadow-cyan-500/5',
+    chevronColorClass: 'text-cyan-500 dark:text-cyan-400',
+    skills: [
+      { name: 'React & Vite', desc: 'Pengembangan Web SPA Modern & Build Tooling' },
+      { name: 'Tailwind CSS', desc: 'Styling Utility-First & UI Responsif' },
+      { name: 'Laravel', desc: 'Framework PHP Backend & Aplikasi Web Full-Stack' },
+      { name: 'Flutter', desc: 'Framework UI Mobile Cross-Platform' },
+      { name: 'Three.js & HTML5 Canvas', desc: 'Grafis 2D/3D Browser & Web Audio API' },
+      { name: 'raylib', desc: 'Render 3D Prosedural & Pengembangan Game C++' },
+    ],
+  },
+  {
+    title: 'Kompetensi Mata Kuliah',
+    iconKey: 'book',
+    colorClass: 'border-emerald-500/20 dark:border-emerald-500/10 hover:border-emerald-500/40',
+    iconBgClass: 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
+    itemBorderClass: 'border-emerald-500/20 hover:border-emerald-500/50 hover:shadow-emerald-500/5',
+    chevronColorClass: 'text-emerald-500 dark:text-emerald-400',
+    skills: [
+      { name: 'Algoritma & Pemrograman', desc: 'Logika, flowchart, percabangan, perulangan, fungsi' },
+      { name: 'Struktur Data', desc: 'Array, Linked List, Stack, Queue, Tree, Graph' },
+      { name: 'Rekayasa Perangkat Lunak', desc: 'Metodologi SDLC, perancangan UML, analisa sistem' },
+      { name: 'Sistem Operasi', desc: 'Manajemen memori, proses penjadwalan, virtualisasi' },
+      { name: 'Sistem Basis Data', desc: 'Perancangan ERD, normalisasi 1NF-3NF, sintaks DDL & DML' },
+    ],
+  },
+];
+
+export const SKILL_TOOLS = [
+  'MySQL',
+  'Git & GitHub',
+  'Ubuntu / Linux',
+  'VS Code',
+  'Vercel',
+  'BlueJ',
+  'WordPress',
+  'OJS',
+];
+
+export const PROJECT_CATEGORIES = ['Semua', 'Web', 'Game', 'Tools'];
+
+export const PROJECTS = [
+  {
+    id: 1,
+    title: 'Vector Siege',
+    category: 'Game',
+    desc: 'Game tower defense 3D sci-fi berbasis C++17 dan raylib dengan render primitif prosedural murni tanpa aset eksternal, sintesis audio PCM real-time, dan 50 wave musuh.',
+    tech: ['C++17', 'raylib', 'Procedural 3D', 'Audio Synthesis'],
+    repo: 'https://github.com/RiffaYP/Vector-Siege',
+    iconKey: 'crosshair',
+    glowClass: 'glow-card-emerald',
+  },
+  {
+    id: 2,
+    title: 'Cyber Runner',
+    category: 'Game',
+    desc: 'Game ritme 3D bergaya Guitar Hero berbasis Three.js dan Vite dengan sinkronisasi audio-clock, deteksi beat drum otomatis, dan efek visual bloom neon.',
+    tech: ['Three.js', 'Vite', 'JavaScript', 'Web Audio API'],
+    repo: 'https://github.com/RiffaYP/cyber-runner',
+    live: 'https://RiffaYP.github.io/cyber-runner/',
+    iconKey: 'gamepad',
+    glowClass: 'glow-card-cyan',
+  },
+  {
+    id: 3,
+    title: 'Stickman Fighting HTML',
+    category: 'Game',
+    desc: 'Game tarung 2D browser (Neon Fighter) berbasis HTML5 Canvas dan JavaScript murni dengan 6 karakter petarung, sistem guard crush, combo air juggle, dan dual gamepad support.',
+    tech: ['HTML5 Canvas', 'JavaScript', 'Web Audio API', 'Gamepad API'],
+    repo: 'https://github.com/RiffaYP/Stickman-Fighting-HTML',
+    live: 'https://RiffaYP.github.io/Stickman-Fighting-HTML/',
+    iconKey: 'swords',
+    glowClass: 'glow-card-indigo',
+  },
+  {
+    id: 4,
+    title: 'Gym Membership Management',
+    category: 'Web',
+    desc: 'Aplikasi web berbasis Laravel untuk mengelola data member, paket keanggotaan, dan transaksi pembayaran gym.',
+    tech: ['Laravel', 'PHP', 'MySQL', 'Blade'],
+    repo: 'https://github.com/RiffaYP/project_gym-laravel',
+    live: 'https://gym-app.freedev.app/',
+    iconKey: 'dumbbell',
+    glowClass: 'glow-card-emerald',
+  },
+  {
+    id: 5,
+    title: 'Dungeons & Dragons Project',
+    category: 'Game',
+    desc: 'Proyek mata kuliah Pemrograman Berorientasi Objek berbasis Java yang menerapkan konsep class, object, method, dan alur program OOP.',
+    tech: ['Java', 'OOP'],
+    repo: 'https://github.com/Ryper29/DND-Project',
+    iconKey: 'joystick',
+    glowClass: 'glow-card-cyan',
+  },
+  {
+    id: 6,
+    title: 'DIVA AC Company Profile Website',
+    category: 'Web',
+    desc: 'Proyek kelompok mata kuliah Sistem Operasi berupa instalasi dan konfigurasi website company profile berbasis WordPress untuk usaha DIVA AC menggunakan Ubuntu. Website ini menampilkan informasi usaha, layanan, dan profil bisnis secara sederhana.',
+    tech: ['Ubuntu', 'WordPress', 'Linux', 'CMS', 'Web Server'],
+    label: 'Proyek Kelompok',
+    iconKey: 'wind',
+    glowClass: 'glow-card-blue',
+  },
+  {
+    id: 7,
+    title: 'JIPI OJS Platform',
+    category: 'Tools',
+    desc: 'Proyek kelompok mata kuliah Sistem Operasi berupa instalasi dan konfigurasi Open Journal Systems (OJS) menggunakan Ubuntu. Sistem ini digunakan sebagai platform jurnal JIPI (Jurnal Inovasi dan Pengembangan Informatika) yang berisi jurnal, artikel, atau referensi yang berkaitan dengan bidang informatika.',
+    tech: ['Ubuntu', 'OJS', 'Linux', 'Web Server', 'Journal Management System'],
+    label: 'Proyek Kelompok',
+    video: 'https://youtu.be/a11Ttekbh2g',
+    iconKey: 'book',
+    glowClass: 'glow-card-indigo',
+  },
+];
+
+export const EXPERIENCES = [
+  {
+    id: 1,
+    role: 'Panitia Divisi Kesekretariatan',
+    organization: 'Musyawarah Besar (MUBES) Himpunan Mahasiswa',
+    period: '2025',
+    type: 'Kepanitiaan',
+    iconKey: 'clipboard',
+    bullets: [
+      'Mengelola surat-menyurat resmi internal dan eksternal organisasi.',
+      'Menyusun proposal dan laporan pertanggungjawaban (LPJ) kegiatan MUBES.',
+      'Mendokumentasikan presensi peserta sidang secara digital dan mencatat notulensi jalannya rapat pleno.',
+    ],
+    alignment: 'Melatih saya dalam mengelola berkas secara rapi dan terstruktur.',
+  },
+  {
+    id: 2,
+    role: 'Panitia Divisi Kesekretariatan',
+    organization: 'Pemilihan Raya (PEMIRA) Himpunan Mahasiswa',
+    period: '2024',
+    type: 'Kepanitiaan',
+    iconKey: 'clipboard',
+    bullets: [
+      'Mengorganisasi formulir pendaftaran dan memverifikasi kelengkapan dokumen administratif para calon ketua.',
+      'Mengarsipkan berkas berita acara rekapitulasi perolehan suara secara teratur.',
+      'Berkoordinasi dengan seluruh divisi kepanitiaan untuk memastikan timeline kegiatan berjalan tepat waktu.',
+    ],
+    alignment: 'Mengasah ketelitian dan manajemen waktu dalam menangani dokumen serta jadwal kegiatan.',
+  },
+  {
+    id: 3,
+    role: 'Peserta Pelatihan Flutter',
+    organization: 'Pelatihan Pengembangan Aplikasi Mobile',
+    period: '2024',
+    type: 'Pelatihan & Sertifikasi',
+    iconKey: 'award',
+    bullets: [
+      'Mempelajari arsitektur dasar mobile development berbasis Flutter dan bahasa pemrograman Dart.',
+      'Membangun interface UI yang responsif menggunakan widget-widget Flutter.',
+      'Menerapkan konsep state management dasar dan penanganan input user.',
+    ],
+    alignment: 'Menunjukkan inisiatif belajar mandiri untuk menguasai teknologi baru di luar kelas perkuliahan.',
+  },
+];
+
+export const EDUCATIONS = [
+  {
+    id: 1,
+    institution: 'Universitas Lampung',
+    degree: 'Sarjana Teknik (S.T.) - Teknik Informatika',
+    period: '2024 - 2028 (Perkiraan)',
+    location: 'Bandar Lampung, Indonesia',
+    iconKey: 'graduation',
+    tag: 'Pendidikan Tinggi',
+    badgeClass: 'border-emerald-500/20 hover:border-emerald-500/50',
+    accentColorClass: 'text-emerald-500',
+    coursesLabel: 'Mata Kuliah / Fokus Utama',
+    details: [
+      'Fokus perkuliahan pada logika komputasi, algoritma dan pemrograman, struktur data, rekayasa perangkat lunak, sistem operasi, serta sistem basis data.',
+      'Mengembangkan kemampuan pemrograman melalui tugas kuliah dan proyek mandiri.',
+      'Memiliki ketertarikan pada pengembangan web, basis data, dan sistem komputer.',
+    ],
+    courses: [
+      'Algoritma dan Pemrograman',
+      'Struktur Data',
+      'Sistem Basis Data',
+      'Sistem Operasi',
+      'Rekayasa Perangkat Lunak',
+    ],
+  },
+  {
+    id: 2,
+    institution: 'SMA Al-Azhar 3 Bandar Lampung',
+    degree: 'IPA (Ilmu Pengetahuan Alam)',
+    period: '2021 - 2024',
+    location: 'Bandar Lampung, Indonesia',
+    iconKey: 'school',
+    tag: 'Pendidikan Menengah',
+    badgeClass: 'border-cyan-500/20 hover:border-cyan-500/50',
+    accentColorClass: 'text-cyan-500',
+    coursesLabel: 'Mata Pelajaran / Kegiatan',
+    details: [
+      'Mendalami ilmu matematika peminatan, fisika, dan TIK (Teknologi Informasi dan Komunikasi).',
+      'Aktif mengikuti kegiatan ekstrakurikuler Taekwondo.',
+      'Lulus dengan nilai baik dan diterima di Universitas Lampung melalui jalur UTBK/SNBT.',
+    ],
+    courses: [
+      'Matematika Peminatan',
+      'Fisika',
+      'Teknologi Informasi dan Komunikasi',
+    ],
+  },
+];
