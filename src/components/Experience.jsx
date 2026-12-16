@@ -118,6 +118,12 @@ export default function Experience() {
                       ))}
                     </ul>
 
+                    {exp.alignment && (
+                      <p className="pt-3 border-t border-gray-200 dark:border-gray-800 text-xs text-emerald-700 dark:text-cyan-300/90 leading-relaxed italic">
+                        {exp.alignment}
+                      </p>
+                    )}
+
                   </div>
                 </div>
               );
