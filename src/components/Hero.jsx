@@ -1,21 +1,11 @@
 import { Terminal, FileText, ArrowRight, Brain, Code, Database, Cpu } from 'lucide-react';
+import { PROFILE } from '../data/portfolio';
+import { scrollToSection } from '../utils/scroll';
 
 export default function Hero() {
   const handleViewProjects = (e) => {
     e.preventDefault();
-    const element = document.querySelector('#projects');
-    if (element) {
-      const offset = 80;
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth',
-      });
-    }
+    scrollToSection('#projects');
   };
 
 
@@ -59,7 +49,7 @@ export default function Hero() {
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight">
               Hai, saya <br />
               <span className="bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 bg-clip-text text-transparent">
-                Riffa Yudika Permana
+                {PROFILE.name}
               </span>
             </h1>
 
@@ -83,7 +73,7 @@ export default function Hero() {
               </a>
 
               <a
-                href="/Riffa%20Yudika%20Permana_CV.pdf"
+                href={PROFILE.cvUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto px-8 py-3.5 rounded-xl font-semibold bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2 cursor-pointer"
@@ -93,7 +83,7 @@ export default function Hero() {
               </a>
 
               <a
-                href="https://github.com/RiffaYP"
+                href={PROFILE.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto px-8 py-3.5 rounded-xl font-semibold bg-gray-900 hover:bg-gray-800 dark:bg-gray-900 dark:hover:bg-gray-950 text-white border border-gray-800 dark:border-gray-900 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2"
@@ -167,7 +157,9 @@ export default function Hero() {
                     <br />
                     &nbsp;&nbsp;&nbsp;&nbsp;languages: [<span className="text-yellow-400">'C++'</span>, <span className="text-yellow-400">'Java'</span>, <span className="text-yellow-400">'Python'</span>, <span className="text-yellow-400">'PHP'</span>, <span className="text-yellow-400">'JS'</span>],
                     <br />
-                    &nbsp;&nbsp;&nbsp;&nbsp;frameworks: [<span className="text-teal-400">'Laravel'</span>, <span className="text-teal-400">'Flutter'</span>]
+                    &nbsp;&nbsp;&nbsp;&nbsp;frameworks: [<span className="text-teal-400">'React'</span>, <span className="text-teal-400">'Tailwind'</span>, <span className="text-teal-400">'Laravel'</span>, <span className="text-teal-400">'Flutter'</span>],
+                    <br />
+                    &nbsp;&nbsp;&nbsp;&nbsp;graphics: [<span className="text-cyan-400">'Three.js'</span>, <span className="text-cyan-400">'Canvas'</span>, <span className="text-cyan-400">'raylib'</span>]
                     <br />
                     &nbsp;&nbsp;&#125;,
                     <br />
