@@ -6,10 +6,15 @@ export default function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
   const [status, setStatus] = useState(null); // 'success', 'error', or null
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText('riffa06permana@gmail.com');
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopyEmail = async () => {
+    try {
+      if (!navigator.clipboard?.writeText) return;
+      await navigator.clipboard.writeText('riffa06permana@gmail.com');
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Abaikan jika izin clipboard ditolak browser
+    }
   };
 
   const handleInputChange = (e) => {
@@ -19,24 +24,29 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedSubject = formData.subject.trim();
+    const trimmedMessage = formData.message.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedMessage) {
       setStatus('error');
       return;
     }
 
     const emailTo = 'riffa06permana@gmail.com';
-    const emailSubject = encodeURIComponent(formData.subject || 'Pesan dari Portofolio');
+    const emailSubject = encodeURIComponent(trimmedSubject || 'Pesan dari Portofolio');
     
     const emailBody = encodeURIComponent(
-      `Nama Lengkap: ${formData.name}\n` +
-      `Alamat Email: ${formData.email}\n\n` +
-      `Pesan:\n${formData.message}`
+      `Nama Lengkap: ${trimmedName}\n` +
+      `Alamat Email: ${trimmedEmail}\n\n` +
+      `Pesan:\n${trimmedMessage}`
     );
 
     // Buka email client menggunakan mailto
     window.location.href = `mailto:${emailTo}?subject=${emailSubject}&body=${emailBody}`;
 
-    // Tampilkan notifikasi sukses simulasi pengalihan
+    // Tampilkan notifikasi setelah memicu pengalihan mailto
     setStatus('success');
     setFormData({ name: '', email: '', subject: '', message: '' });
     setTimeout(() => setStatus(null), 5000);
@@ -85,6 +95,7 @@ export default function Contact() {
                 onClick={handleCopyEmail}
                 className="p-2.5 rounded-xl bg-slate-900/95 dark:bg-slate-950/75 border border-emerald-500/20 hover:border-emerald-500/50 backdrop-blur-md text-emerald-400 hover:text-emerald-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-500/5 transition-all duration-300 cursor-pointer flex items-center justify-center"
                 title="Copy to clipboard"
+                aria-label="Salin alamat email"
               >
                 {copied ? (
                   <Check className="w-4 h-4 text-emerald-400 animate-pulse" />
@@ -206,7 +217,7 @@ export default function Contact() {
                 {/* Status Messages */}
                 {status === 'success' && (
                   <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs sm:text-sm font-semibold">
-                    ✅ Terima kasih! Pesan Anda telah terkirim (simulasi). Saya akan segera membalas email Anda.
+                    ✅ Aplikasi email Anda telah dibuka dengan pesan yang sudah terisi. Silakan kirim dari aplikasi email Anda atau salin alamat email di sebelah kiri.
                   </div>
                 )}
                 {status === 'error' && (
