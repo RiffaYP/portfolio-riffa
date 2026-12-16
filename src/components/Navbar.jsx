@@ -89,6 +89,7 @@ export default function Navbar() {
                 onClick={() => setIsOpen(!isOpen)}
                 className="p-2.5 rounded-xl text-gray-700 hover:text-emerald-700 dark:text-gray-300 dark:hover:text-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 transition-colors"
                 aria-label="Toggle menu"
+                aria-expanded={isOpen}
               >
                 {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
@@ -99,6 +100,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       <div
+        aria-hidden={!isOpen}
         className={`md:hidden absolute top-full left-0 w-full glassmorphism shadow-xl transition-all duration-300 ease-in-out origin-top ${
           isOpen ? 'opacity-100 transform scale-y-100' : 'opacity-0 transform scale-y-0 pointer-events-none'
         }`}
@@ -108,6 +110,7 @@ export default function Navbar() {
             <a
               key={link.name}
               href={link.href}
+              tabIndex={isOpen ? 0 : -1}
               onClick={(e) => handleNavClick(e, link.href)}
               className="block px-4 py-3 rounded-xl font-medium text-base text-gray-800 hover:bg-emerald-500/10 hover:text-emerald-700 dark:text-gray-200 dark:hover:bg-cyan-500/10 dark:hover:text-cyan-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
             >
