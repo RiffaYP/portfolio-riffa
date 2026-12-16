@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Mail, MapPin, Send, Check, Copy } from 'lucide-react';
+import { PROFILE } from '../data/portfolio';
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -9,7 +10,7 @@ export default function Contact() {
   const handleCopyEmail = async () => {
     try {
       if (!navigator.clipboard?.writeText) return;
-      await navigator.clipboard.writeText('riffa06permana@gmail.com');
+      await navigator.clipboard.writeText(PROFILE.email);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -34,7 +35,7 @@ export default function Contact() {
       return;
     }
 
-    const emailTo = 'riffa06permana@gmail.com';
+    const emailTo = PROFILE.email;
     const emailSubject = encodeURIComponent(trimmedSubject || 'Pesan dari Portofolio');
     
     const emailBody = encodeURIComponent(
@@ -87,7 +88,7 @@ export default function Contact() {
                 <div>
                   <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">Email</h4>
                   <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 select-all">
-                    riffa06permana@gmail.com
+                    {PROFILE.email}
                   </p>
                 </div>
               </div>
@@ -107,9 +108,9 @@ export default function Contact() {
 
             {/* GitHub Card */}
             <a
-              href="https://github.com/RiffaYP"
+              href={PROFILE.githubUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="p-6 rounded-2xl bg-white dark:bg-dark-card border border-gray-200 dark:border-gray-800 shadow-lg flex items-center space-x-4 hover:border-emerald-500/40 dark:hover:border-cyan-500/40 transition-colors group block"
             >
               <div className="p-3.5 bg-gray-900 dark:bg-dark-card rounded-2xl text-white flex items-center justify-center">
@@ -120,7 +121,7 @@ export default function Contact() {
               <div>
                 <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">GitHub</h4>
                 <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 group-hover:text-emerald-500 dark:group-hover:text-cyan-400 transition-colors">
-                  github.com/RiffaYP
+                  {PROFILE.githubLabel}
                 </p>
               </div>
             </a>
@@ -133,15 +134,15 @@ export default function Contact() {
               <div>
                 <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">Lokasi</h4>
                 <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">
-                  Bandar Lampung, Indonesia
+                  {PROFILE.location}
                 </p>
               </div>
             </div>
 
             {/* Map Placeholder Design */}
             <div className="p-4 rounded-2xl bg-gradient-to-tr from-emerald-500/5 to-cyan-500/5 border border-gray-200 dark:border-gray-800 text-center text-xs text-gray-500">
-              📍 Bandar Lampung, Lampung, Indonesia. <br />
-              Universitas Lampung, Jalan Prof. Dr. Ir. Sumantri Brojonegoro No. 1.
+              📍 {PROFILE.location}. <br />
+              {PROFILE.campusAddress}
             </div>
 
           </div>

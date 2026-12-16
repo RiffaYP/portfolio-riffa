@@ -1,28 +1,14 @@
 import { GraduationCap, Code2, Cpu, Database, Brain } from 'lucide-react';
+import { ABOUT_INTERESTS } from '../data/portfolio';
+
+const INTEREST_ICONS = {
+  code: <Code2 className="w-6 h-6 text-emerald-500" />,
+  database: <Database className="w-6 h-6 text-cyan-500" />,
+  cpu: <Cpu className="w-6 h-6 text-blue-500" />,
+  brain: <Brain className="w-6 h-6 text-purple-500" />,
+};
 
 export default function About() {
-  const interests = [
-    {
-      icon: <Code2 className="w-6 h-6 text-emerald-500" />,
-      title: 'Pemrograman & Software',
-      desc: 'Sangat tertarik memecahkan masalah menggunakan algoritma efisien di C++, Java, Python, PHP, dan JavaScript.',
-    },
-    {
-      icon: <Database className="w-6 h-6 text-cyan-500" />,
-      title: 'Basis Data (DBMS)',
-      desc: 'Memiliki pemahaman dalam perancangan skema relasional, normalisasi data, dan manajemen query menggunakan MySQL/MariaDB.',
-    },
-    {
-      icon: <Cpu className="w-6 h-6 text-blue-500" />,
-      title: 'Sistem Operasi & Komputer',
-      desc: 'Terbiasa menggunakan Linux (Ubuntu), mengelola file system, memahami proses, threading, memori, dan otomasi shell script.',
-    },
-    {
-      icon: <Brain className="w-6 h-6 text-purple-500" />,
-      title: 'Kecerdasan Buatan (AI)',
-      desc: 'Tertarik mempelajari dasar-dasar machine learning, pemrosesan logika komputasi, dan simulasi otomata.',
-    },
-  ];
 
   return (
     <section
@@ -86,13 +72,13 @@ export default function About() {
             </h3>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {interests.map((interest, index) => (
+              {ABOUT_INTERESTS.map((interest, index) => (
                 <div
                   key={index}
                   className="p-6 rounded-2xl bg-gray-50 dark:bg-dark-card border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300"
                 >
                   <div className="mb-4 inline-flex p-3 rounded-xl bg-white dark:bg-dark-card shadow-sm">
-                    {interest.icon}
+                    {INTEREST_ICONS[interest.iconKey]}
                   </div>
                   <h4 className="text-lg font-bold font-heading mb-2 text-gray-900 dark:text-white">
                     {interest.title}

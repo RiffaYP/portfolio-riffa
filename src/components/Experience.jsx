@@ -1,50 +1,12 @@
 import { ClipboardList, Award, Calendar, CircleDot } from 'lucide-react';
+import { EXPERIENCES } from '../data/portfolio';
+
+const EXPERIENCE_ICONS = {
+  clipboard: <ClipboardList className="w-5 h-5" />,
+  award: <Award className="w-5 h-5 animate-pulse-slow" />,
+};
 
 export default function Experience() {
-  const experiences = [
-    {
-      id: 1,
-      role: 'Panitia Divisi Kesekretariatan',
-      organization: 'Musyawarah Besar (MUBES) Himpunan Mahasiswa',
-      period: '2025',
-      type: 'Kepanitiaan',
-      icon: <ClipboardList className="w-5 h-5" />,
-      bullets: [
-        'Mengelola surat-menyurat resmi internal dan eksternal organisasi.',
-        'Menyusun proposal dan laporan pertanggungjawaban (LPJ) kegiatan MUBES.',
-        'Mendokumentasikan presensi peserta sidang secara digital dan mencatat notulensi jalannya rapat pleno.'
-      ],
-      alignment: 'Melatih saya dalam mengelola berkas secara rapi dan terstruktur.'
-    },
-    {
-      id: 2,
-      role: 'Panitia Divisi Kesekretariatan',
-      organization: 'Pemilihan Raya (PEMIRA) Himpunan Mahasiswa',
-      period: '2024',
-      type: 'Kepanitiaan',
-      icon: <ClipboardList className="w-5 h-5" />,
-      bullets: [
-        'Mengorganisasi formulir pendaftaran dan memverifikasi kelengkapan dokumen administratif para calon ketua.',
-        'Mengarsipkan berkas berita acara rekapitulasi perolehan suara secara teratur.',
-        'Berkoordinasi dengan seluruh divisi kepanitiaan untuk memastikan timeline kegiatan berjalan tepat waktu.'
-      ],
-      alignment: 'Mengasah ketelitian dan manajemen waktu dalam menangani dokumen serta jadwal kegiatan.'
-    },
-    {
-      id: 3,
-      role: 'Peserta Pelatihan Flutter',
-      organization: 'Pelatihan Pengembangan Aplikasi Mobile',
-      period: '2024',
-      type: 'Pelatihan & Sertifikasi',
-      icon: <Award className="w-5 h-5 animate-pulse-slow" />,
-      bullets: [
-        'Mempelajari arsitektur dasar mobile development berbasis Flutter dan bahasa pemrograman Dart.',
-        'Membangun interface UI yang responsif menggunakan widget-widget Flutter.',
-        'Menerapkan konsep state management dasar dan penanganan input user.'
-      ],
-      alignment: 'Menunjukkan inisiatif belajar mandiri untuk menguasai teknologi baru di luar kelas perkuliahan.'
-    }
-  ];
 
   return (
     <section
@@ -72,7 +34,7 @@ export default function Experience() {
 
           {/* Timeline Items */}
           <div className="space-y-12">
-            {experiences.map((exp, idx) => {
+            {EXPERIENCES.map((exp, idx) => {
               const isEven = idx % 2 === 0;
               return (
                 <div
@@ -83,7 +45,7 @@ export default function Experience() {
                 >
                   {/* Timeline Badge (Circle) */}
                   <div className="absolute left-4 md:left-1/2 w-10 h-10 rounded-full bg-white dark:bg-dark-card border-2 border-emerald-500 dark:border-cyan-400 flex items-center justify-center -translate-x-1/2 z-10 shadow-md">
-                    <span className="text-emerald-500 dark:text-cyan-400">{exp.icon}</span>
+                    <span className="text-emerald-500 dark:text-cyan-400">{EXPERIENCE_ICONS[exp.iconKey]}</span>
                   </div>
 
                   {/* Empty spacer for desktop layout */}

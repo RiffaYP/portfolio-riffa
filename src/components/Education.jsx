@@ -1,54 +1,12 @@
 import { GraduationCap, School, MapPin, Calendar, BookOpen } from 'lucide-react';
+import { EDUCATIONS } from '../data/portfolio';
+
+const EDUCATION_ICONS = {
+  graduation: <GraduationCap className="w-6 h-6 text-emerald-500" />,
+  school: <School className="w-6 h-6 text-cyan-500" />,
+};
 
 export default function Education() {
-  const educations = [
-    {
-      id: 1,
-      institution: 'Universitas Lampung',
-      degree: 'Sarjana Teknik (S.T.) - Teknik Informatika',
-      period: '2024 - 2028 (Perkiraan)',
-      location: 'Bandar Lampung, Indonesia',
-      icon: <GraduationCap className="w-6 h-6 text-emerald-500" />,
-      tag: 'Pendidikan Tinggi',
-      badgeClass: 'border-emerald-500/20 hover:border-emerald-500/50',
-      accentColorClass: 'text-emerald-500',
-      coursesLabel: 'Mata Kuliah / Fokus Utama',
-      details: [
-        'Fokus perkuliahan pada logika komputasi, algoritma dan pemrograman, struktur data, rekayasa perangkat lunak, sistem operasi, serta sistem basis data.',
-        'Mengembangkan kemampuan pemrograman melalui tugas kuliah dan proyek mandiri.',
-        'Memiliki ketertarikan pada pengembangan web, basis data, dan sistem komputer.'
-      ],
-      courses: [
-        'Algoritma dan Pemrograman',
-        'Struktur Data',
-        'Sistem Basis Data',
-        'Sistem Operasi',
-        'Rekayasa Perangkat Lunak'
-      ]
-    },
-    {
-      id: 2,
-      institution: 'SMA Al-Azhar 3 Bandar Lampung',
-      degree: 'IPA (Ilmu Pengetahuan Alam)',
-      period: '2021 - 2024',
-      location: 'Bandar Lampung, Indonesia',
-      icon: <School className="w-6 h-6 text-cyan-500" />,
-      tag: 'Pendidikan Menengah',
-      badgeClass: 'border-cyan-500/20 hover:border-cyan-500/50',
-      accentColorClass: 'text-cyan-500',
-      coursesLabel: 'Mata Pelajaran / Kegiatan',
-      details: [
-        'Mendalami ilmu matematika peminatan, fisika, dan TIK (Teknologi Informasi dan Komunikasi).',
-        'Aktif mengikuti kegiatan ekstrakurikuler Taekwondo.',
-        'Lulus dengan nilai baik dan diterima di Universitas Lampung melalui jalur UTBK/SNBT.'
-      ],
-      courses: [
-        'Matematika Peminatan',
-        'Fisika',
-        'Teknologi Informasi dan Komunikasi'
-      ]
-    }
-  ];
 
   return (
     <section
@@ -70,7 +28,7 @@ export default function Education() {
 
         {/* Education Cards Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
-          {educations.map((edu) => (
+          {EDUCATIONS.map((edu) => (
             <div
               key={edu.id}
               className="p-8 rounded-3xl bg-gray-50 dark:bg-dark-card border border-gray-200 dark:border-gray-800 shadow-xl flex flex-col justify-between hover:shadow-2xl transition-shadow duration-300 relative overflow-hidden"
@@ -83,7 +41,7 @@ export default function Education() {
                 <div className="flex items-start justify-between mb-6">
                   <div className="flex items-center space-x-4">
                     <div className="p-3 bg-white dark:bg-dark-card rounded-2xl shadow-md text-emerald-500 dark:text-cyan-400">
-                      {edu.icon}
+                      {EDUCATION_ICONS[edu.iconKey]}
                     </div>
                     <div>
                       <span className="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-cyan-400">
