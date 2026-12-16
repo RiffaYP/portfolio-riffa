@@ -83,7 +83,7 @@ export default function Hero() {
               </a>
 
               <a
-                href="/Riffa Yudika Permana_CV.pdf"
+                href="/Riffa%20Yudika%20Permana_CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto px-8 py-3.5 rounded-xl font-semibold bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2 cursor-pointer"
@@ -95,7 +95,7 @@ export default function Hero() {
               <a
                 href="https://github.com/RiffaYP"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="w-full sm:w-auto px-8 py-3.5 rounded-xl font-semibold bg-gray-900 hover:bg-gray-800 dark:bg-gray-900 dark:hover:bg-gray-950 text-white border border-gray-800 dark:border-gray-900 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2"
               >
                 <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
