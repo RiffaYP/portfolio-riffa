@@ -35,7 +35,7 @@ export default function Skills() {
           {SKILL_CATEGORIES.map((category, catIndex) => (
             <div
               key={catIndex}
-              className={`p-8 rounded-3xl bg-white/90 dark:bg-dark-card/60 backdrop-blur-md border shadow-xl transition-all duration-300 ${category.colorClass}`}
+              className={`p-6 sm:p-8 rounded-3xl bg-white/90 dark:bg-dark-card/60 backdrop-blur-md border shadow-xl transition-all duration-300 ${category.colorClass}`}
             >
               {/* Category Header */}
               <div className="flex items-center space-x-4 mb-6">
@@ -75,7 +75,7 @@ export default function Skills() {
 
         {/* Tools & Lingkungan Kerja Bar */}
         <Reveal delay={180}>
-          <div className="mt-10 p-6 rounded-3xl bg-white/90 dark:bg-dark-card/60 backdrop-blur-md border border-gray-200 dark:border-gray-800 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="mt-10 p-5 sm:p-6 rounded-3xl bg-white/90 dark:bg-dark-card/60 backdrop-blur-md border border-gray-200 dark:border-gray-800 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center space-x-3 flex-shrink-0">
               <div className="p-2.5 rounded-xl bg-cyan-50 dark:bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">
                 <Terminal className="w-5 h-5" />

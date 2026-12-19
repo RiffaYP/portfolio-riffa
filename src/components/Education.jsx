@@ -35,7 +35,7 @@ export default function Education() {
           {EDUCATIONS.map((edu) => (
             <div
               key={edu.id}
-              className="p-8 rounded-3xl bg-gray-50 dark:bg-dark-card border border-gray-200 dark:border-gray-800 shadow-xl flex flex-col justify-between hover:shadow-2xl transition-shadow duration-300 relative overflow-hidden"
+              className="p-6 sm:p-8 rounded-3xl bg-gray-50 dark:bg-dark-card border border-gray-200 dark:border-gray-800 shadow-xl flex flex-col justify-between hover:shadow-2xl transition-shadow duration-300 relative overflow-hidden"
             >
               {/* Top Accent line */}
               <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 to-cyan-500" />
@@ -44,7 +44,7 @@ export default function Education() {
                 {/* Card Header */}
                 <div className="flex items-start justify-between mb-6">
                   <div className="flex items-center space-x-4">
-                    <div className="p-3 bg-white dark:bg-dark-card rounded-2xl shadow-md text-emerald-500 dark:text-cyan-400">
+                    <div className="p-3 bg-white dark:bg-slate-900/70 rounded-2xl shadow-md text-emerald-500 dark:text-cyan-400">
                       {EDUCATION_ICONS[edu.iconKey]}
                     </div>
                     <div>

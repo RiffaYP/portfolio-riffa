@@ -47,8 +47,9 @@ export default function Footer() {
           {/* Back to Top */}
           <div>
             <button
+              type="button"
               onClick={handleScrollToTop}
-              className="p-3 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-emerald-500 hover:text-white dark:hover:bg-cyan-500 text-gray-700 dark:text-gray-300 shadow-sm hover:shadow transition-all"
+              className="p-3 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-emerald-500 hover:text-white dark:hover:bg-cyan-500 text-gray-700 dark:text-gray-300 shadow-sm hover:shadow transition-all cursor-pointer"
               aria-label="Back to top"
             >
               <ArrowUp className="w-4 h-4" />
@@ -62,10 +63,10 @@ export default function Footer() {
 
         {/* Copyright */}
         <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 gap-4">
-          <div>
+          <div className="text-center sm:text-left">
             © {new Date().getFullYear()} {PROFILE.name}. Hak cipta dilindungi.
           </div>
-          <div className="flex items-center space-x-4">
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
             <a
               href={PROFILE.githubUrl}
               target="_blank"

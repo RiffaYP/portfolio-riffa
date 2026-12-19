@@ -37,7 +37,7 @@ export default function About() {
           
           {/* Left Bio Card */}
           <div className="lg:col-span-6 space-y-6">
-            <div className="p-8 rounded-3xl bg-gray-50 dark:bg-dark-card border border-gray-100 dark:border-gray-800 shadow-xl relative overflow-hidden">
+            <div className="p-6 sm:p-8 rounded-3xl bg-gray-50 dark:bg-dark-card border border-gray-100 dark:border-gray-800 shadow-xl relative overflow-hidden">
               {/* Decorative circle */}
               <div className="absolute -top-12 -right-12 w-24 h-24 rounded-full bg-emerald-500/10 blur-xl" />
               
@@ -79,9 +79,9 @@ export default function About() {
               {ABOUT_INTERESTS.map((interest, index) => (
                 <div
                   key={index}
-                  className="p-6 rounded-2xl bg-gray-50 dark:bg-dark-card border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+                  className="p-5 sm:p-6 rounded-2xl bg-gray-50 dark:bg-dark-card border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300"
                 >
-                  <div className="mb-4 inline-flex p-3 rounded-xl bg-white dark:bg-dark-card shadow-sm">
+                  <div className="mb-4 inline-flex p-3 rounded-xl bg-white dark:bg-slate-900/70 border border-gray-100 dark:border-slate-700/60 shadow-sm">
                     {INTEREST_ICONS[interest.iconKey]}
                   </div>
                   <h4 className="text-lg font-bold font-heading mb-2 text-gray-900 dark:text-white">
