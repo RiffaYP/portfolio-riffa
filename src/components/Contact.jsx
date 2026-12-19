@@ -84,21 +84,21 @@ export default function Contact() {
             </h3>
             
             {/* Email Card */}
-            <div className="p-6 rounded-2xl bg-white dark:bg-dark-card border border-gray-200 dark:border-gray-800 shadow-lg flex items-center justify-between group">
-              <div className="flex items-center space-x-4">
-                <div className="p-3.5 bg-emerald-50 dark:bg-emerald-500/10 rounded-2xl text-emerald-600 dark:text-emerald-400">
+            <div className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-dark-card border border-gray-200 dark:border-gray-800 shadow-lg flex items-center justify-between gap-3 group">
+              <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+                <div className="p-3 sm:p-3.5 bg-emerald-50 dark:bg-emerald-500/10 rounded-2xl text-emerald-600 dark:text-emerald-400 flex-shrink-0">
                   <Mail className="w-6 h-6" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">Email</h4>
-                  <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 select-all">
+                  <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 select-all break-all sm:break-normal">
                     {PROFILE.email}
                   </p>
                 </div>
               </div>
               <button
                 onClick={handleCopyEmail}
-                className="p-2.5 rounded-xl bg-emerald-50 dark:bg-slate-950/75 border border-emerald-200 dark:border-emerald-500/20 hover:border-emerald-400 dark:hover:border-emerald-500/50 backdrop-blur-md text-emerald-600 dark:text-emerald-400 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-500/5 transition-all duration-300 cursor-pointer flex items-center justify-center"
+                className="p-2.5 flex-shrink-0 rounded-xl bg-emerald-50 dark:bg-slate-950/75 border border-emerald-200 dark:border-emerald-500/20 hover:border-emerald-400 dark:hover:border-emerald-500/50 backdrop-blur-md text-emerald-600 dark:text-emerald-400 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-500/5 transition-all duration-300 cursor-pointer flex items-center justify-center"
                 title="Copy to clipboard"
                 aria-label="Salin alamat email"
               >
@@ -115,29 +115,29 @@ export default function Contact() {
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-6 rounded-2xl bg-white dark:bg-dark-card border border-gray-200 dark:border-gray-800 shadow-lg flex items-center space-x-4 hover:border-emerald-500/40 dark:hover:border-cyan-500/40 transition-colors group block"
+              className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-dark-card border border-gray-200 dark:border-gray-800 shadow-lg flex items-center gap-3 sm:gap-4 hover:border-emerald-500/40 dark:hover:border-cyan-500/40 transition-colors group"
             >
-              <div className="p-3.5 bg-gray-900 dark:bg-dark-card rounded-2xl text-white flex items-center justify-center">
+              <div className="p-3 sm:p-3.5 bg-gray-900 dark:bg-dark-card rounded-2xl text-white flex items-center justify-center flex-shrink-0">
                 <svg viewBox="0 0 24 24" className="w-6 h-6 fill-current" aria-hidden="true">
                   <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.137 20.162 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
                 </svg>
               </div>
-              <div>
+              <div className="min-w-0">
                 <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">GitHub</h4>
-                <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 group-hover:text-emerald-500 dark:group-hover:text-cyan-400 transition-colors">
+                <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 group-hover:text-emerald-500 dark:group-hover:text-cyan-400 transition-colors break-words">
                   {PROFILE.githubLabel}
                 </p>
               </div>
             </a>
 
             {/* Location Card */}
-            <div className="p-6 rounded-2xl bg-white dark:bg-dark-card border border-gray-200 dark:border-gray-800 shadow-lg flex items-center space-x-4">
-              <div className="p-3.5 bg-cyan-50 dark:bg-cyan-500/10 rounded-2xl text-cyan-600 dark:text-cyan-400">
+            <div className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-dark-card border border-gray-200 dark:border-gray-800 shadow-lg flex items-center gap-3 sm:gap-4">
+              <div className="p-3 sm:p-3.5 bg-cyan-50 dark:bg-cyan-500/10 rounded-2xl text-cyan-600 dark:text-cyan-400 flex-shrink-0">
                 <MapPin className="w-6 h-6" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">Lokasi</h4>
-                <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">
+                <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 break-words">
                   {PROFILE.location}
                 </p>
               </div>
@@ -153,7 +153,7 @@ export default function Contact() {
 
           {/* Form (Right) */}
           <div className="lg:col-span-7">
-            <div className="p-8 rounded-3xl bg-white dark:bg-dark-card border border-gray-200 dark:border-gray-800 shadow-xl relative">
+            <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-dark-card border border-gray-200 dark:border-gray-800 shadow-xl relative">
               <h3 className="text-2xl font-bold font-heading text-gray-900 dark:text-white mb-6">
                 Kirim Pesan
               </h3>
