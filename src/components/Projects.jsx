@@ -74,11 +74,11 @@ export default function Projects() {
             return (
               <article
                 key={project.id}
-                className={`p-6 rounded-3xl bg-gray-50 dark:bg-dark-card border border-gray-200 dark:border-gray-800 shadow-xl flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl ${project.glowClass} group`}
+                className={`p-5 sm:p-6 rounded-3xl bg-gray-50 dark:bg-dark-card border border-gray-200 dark:border-gray-800 shadow-xl flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl ${project.glowClass} group`}
               >
                 <div>
                   {/* Illustration Frame */}
-                  <div className="w-full rounded-2xl bg-white dark:bg-dark-card p-4 border border-gray-100 dark:border-gray-800 flex items-center justify-center mb-6">
+                  <div className="w-full rounded-2xl bg-white dark:bg-slate-900/60 p-4 border border-gray-100 dark:border-gray-800 flex items-center justify-center mb-6">
                     <ProjectIllustration projectId={project.id} />
                   </div>
 
@@ -87,7 +87,7 @@ export default function Projects() {
                     <span className="max-w-[70%] px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300">
                       {project.category}
                     </span>
-                    <div className="p-2 rounded-xl bg-white dark:bg-dark-card shadow-sm">
+                    <div className="p-2 rounded-xl bg-white dark:bg-slate-900/60 shadow-sm">
                       {PROJECT_ICONS[project.iconKey]}
                     </div>
                   </div>
@@ -122,7 +122,7 @@ export default function Projects() {
                     ))}
                   </div>
 
-                  <div className="flex items-center justify-between gap-3 pt-4 border-t border-gray-200 dark:border-gray-800">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-gray-200 dark:border-gray-800">
                     {hasLive && hasRepo ? (
                       <>
                         <a
