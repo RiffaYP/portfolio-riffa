@@ -107,34 +107,46 @@ textarea:focus-visible {
   transition: all 0.3s ease;
 }
 .glow-card-emerald:hover {
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(13, 148, 136, 0.15);
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(13, 148, 136, 0.15);
   border-color: rgba(13, 148, 136, 0.3);
   transform: translateY(-2px);
+}
+.dark .glow-card-emerald:hover {
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(13, 148, 136, 0.15);
 }
 
 .glow-card-cyan {
   transition: all 0.3s ease;
 }
 .glow-card-cyan:hover {
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(2, 132, 199, 0.15);
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(2, 132, 199, 0.15);
   border-color: rgba(2, 132, 199, 0.3);
   transform: translateY(-2px);
+}
+.dark .glow-card-cyan:hover {
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(2, 132, 199, 0.15);
 }
 
 .glow-card-blue {
   transition: all 0.3s ease;
 }
 .glow-card-blue:hover {
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(37, 99, 235, 0.15);
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(37, 99, 235, 0.15);
   border-color: rgba(37, 99, 235, 0.3);
   transform: translateY(-2px);
+}
+.dark .glow-card-blue:hover {
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(37, 99, 235, 0.15);
 }
 
 .glow-card-indigo {
   transition: all 0.3s ease;
 }
 .glow-card-indigo:hover {
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(79, 70, 229, 0.15);
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(79, 70, 229, 0.15);
   border-color: rgba(79, 70, 229, 0.3);
   transform: translateY(-2px);
+}
+.dark .glow-card-indigo:hover {
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(79, 70, 229, 0.15);
 }
