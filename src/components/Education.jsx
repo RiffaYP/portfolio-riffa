@@ -1,5 +1,6 @@
 import { GraduationCap, School, MapPin, Calendar, BookOpen } from 'lucide-react';
 import { EDUCATIONS } from '../data/portfolio';
+import Reveal from './Reveal';
 
 const EDUCATION_ICONS = {
   graduation: <GraduationCap className="w-6 h-6 text-emerald-500" />,
@@ -16,18 +17,21 @@ export default function Education() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold font-heading tracking-tight text-gray-900 dark:text-white">
-            Riwayat Pendidikan
-          </h2>
-          <div className="mt-2 h-1.5 w-16 bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full mx-auto" />
-          <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
-            Riwayat pendidikan yang membentuk cara berpikir logis dan dasar pemahaman akademis saya.
-          </p>
-        </div>
+        <Reveal>
+          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+            <h2 className="text-3xl sm:text-4xl font-bold font-heading tracking-tight text-gray-900 dark:text-white">
+              Riwayat Pendidikan
+            </h2>
+            <div className="mt-2 h-1.5 w-16 bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full mx-auto" />
+            <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
+              Riwayat pendidikan yang membentuk cara berpikir logis dan dasar pemahaman akademis saya.
+            </p>
+          </div>
+        </Reveal>
 
         {/* Education Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <Reveal delay={100}>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
           {EDUCATIONS.map((edu) => (
             <div
               key={edu.id}
@@ -90,7 +94,7 @@ export default function Education() {
                   {edu.courses.map((course, idx) => (
                     <span
                       key={idx}
-                      className={`text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-900/95 dark:bg-slate-950/75 border text-slate-100 hover:-translate-y-0.5 hover:shadow-md transition-all duration-300 ${edu.badgeClass}`}
+                      className={`text-xs font-semibold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-950/75 border text-gray-800 dark:text-slate-100 shadow-xs hover:-translate-y-0.5 hover:shadow-md transition-all duration-300 ${edu.badgeClass}`}
                     >
                       {course}
                     </span>
@@ -101,6 +105,7 @@ export default function Education() {
             </div>
           ))}
         </div>
+        </Reveal>
 
       </div>
     </section>

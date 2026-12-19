@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Mail, MapPin, Send, Check, Copy } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
+import Reveal from './Reveal';
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -61,17 +62,20 @@ export default function Contact() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold font-heading tracking-tight text-gray-900 dark:text-white">
-            Hubungi Saya
-          </h2>
-          <div className="mt-2 h-1.5 w-16 bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full mx-auto" />
-          <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
-            Silakan hubungi saya untuk berdiskusi tentang proyek kolaborasi, pertanyaan seputar perkuliahan, atau informasi lainnya.
-          </p>
-        </div>
+        <Reveal>
+          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+            <h2 className="text-3xl sm:text-4xl font-bold font-heading tracking-tight text-gray-900 dark:text-white">
+              Hubungi Saya
+            </h2>
+            <div className="mt-2 h-1.5 w-16 bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full mx-auto" />
+            <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
+              Silakan hubungi saya untuk berdiskusi tentang proyek kolaborasi, pertanyaan seputar perkuliahan, atau informasi lainnya.
+            </p>
+          </div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-6xl mx-auto">
+        <Reveal delay={100}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-6xl mx-auto">
           
           {/* Contact Information Cards (Left) */}
           <div className="lg:col-span-5 space-y-6">
@@ -94,14 +98,14 @@ export default function Contact() {
               </div>
               <button
                 onClick={handleCopyEmail}
-                className="p-2.5 rounded-xl bg-slate-900/95 dark:bg-slate-950/75 border border-emerald-500/20 hover:border-emerald-500/50 backdrop-blur-md text-emerald-400 hover:text-emerald-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-500/5 transition-all duration-300 cursor-pointer flex items-center justify-center"
+                className="p-2.5 rounded-xl bg-emerald-50 dark:bg-slate-950/75 border border-emerald-200 dark:border-emerald-500/20 hover:border-emerald-400 dark:hover:border-emerald-500/50 backdrop-blur-md text-emerald-600 dark:text-emerald-400 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-500/5 transition-all duration-300 cursor-pointer flex items-center justify-center"
                 title="Copy to clipboard"
                 aria-label="Salin alamat email"
               >
                 {copied ? (
-                  <Check className="w-4 h-4 text-emerald-400 animate-pulse" />
+                  <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400 animate-pulse" />
                 ) : (
-                  <Copy className="w-4 h-4 text-cyan-400 hover:text-cyan-300" />
+                  <Copy className="w-4 h-4 text-emerald-600 dark:text-cyan-400" />
                 )}
               </button>
             </div>
@@ -165,7 +169,7 @@ export default function Contact() {
                       id="name"
                       value={formData.name}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 dark:bg-slate-950/60 border border-slate-700/50 dark:border-slate-800/80 text-slate-100 placeholder-slate-400 text-sm focus:outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-500/25 focus:shadow-[0_0_15px_rgba(2,132,199,0.15)] transition-all duration-300"
+                      className="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-slate-950/60 border border-gray-300 dark:border-slate-800/80 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-400 text-sm focus:outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-500/25 focus:shadow-[0_0_15px_rgba(2,132,199,0.15)] transition-all duration-300"
                       placeholder="Masukkan nama Anda"
                       required
                     />
@@ -179,7 +183,7 @@ export default function Contact() {
                       id="email"
                       value={formData.email}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 dark:bg-slate-950/60 border border-slate-700/50 dark:border-slate-800/80 text-slate-100 placeholder-slate-400 text-sm focus:outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-500/25 focus:shadow-[0_0_15px_rgba(2,132,199,0.15)] transition-all duration-300"
+                      className="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-slate-950/60 border border-gray-300 dark:border-slate-800/80 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-400 text-sm focus:outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-500/25 focus:shadow-[0_0_15px_rgba(2,132,199,0.15)] transition-all duration-300"
                       placeholder="nama@email.com"
                       required
                     />
@@ -195,7 +199,7 @@ export default function Contact() {
                     id="subject"
                     value={formData.subject}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 dark:bg-slate-950/60 border border-slate-700/50 dark:border-slate-800/80 text-slate-100 placeholder-slate-400 text-sm focus:outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-500/25 focus:shadow-[0_0_15px_rgba(2,132,199,0.15)] transition-all duration-300"
+                    className="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-slate-950/60 border border-gray-300 dark:border-slate-800/80 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-400 text-sm focus:outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-500/25 focus:shadow-[0_0_15px_rgba(2,132,199,0.15)] transition-all duration-300"
                     placeholder="Kolaborasi / Pertanyaan / Lainnya"
                   />
                 </div>
@@ -209,7 +213,7 @@ export default function Contact() {
                     rows="4"
                     value={formData.message}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 dark:bg-slate-950/60 border border-slate-700/50 dark:border-slate-800/80 text-slate-100 placeholder-slate-400 text-sm focus:outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-500/25 focus:shadow-[0_0_15px_rgba(2,132,199,0.15)] transition-all duration-300 resize-none"
+                    className="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-slate-950/60 border border-gray-300 dark:border-slate-800/80 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-400 text-sm focus:outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-500/25 focus:shadow-[0_0_15px_rgba(2,132,199,0.15)] transition-all duration-300 resize-none"
                     placeholder="Tuliskan pesan Anda di sini..."
                     required
                   />
@@ -239,6 +243,7 @@ export default function Contact() {
           </div>
 
         </div>
+        </Reveal>
 
       </div>
     </section>
