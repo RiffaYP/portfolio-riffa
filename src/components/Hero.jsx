@@ -13,7 +13,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden bg-gray-50 dark:bg-dark-bg text-gray-900 dark:text-gray-100 transition-colors"
+      className="relative min-h-screen flex items-center justify-center pt-28 sm:pt-32 pb-20 overflow-hidden bg-gray-50 dark:bg-dark-bg text-gray-900 dark:text-gray-100 transition-colors"
     >
       {/* Decorative Grid Background */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:14px_24px] dark:bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)]" />
@@ -46,7 +46,7 @@ export default function Hero() {
               <span>Portofolio Mahasiswa Informatika</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight">
+            <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight">
               Hai, saya <br />
               <span className="bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 bg-clip-text text-transparent">
                 {PROFILE.name}
@@ -116,7 +116,7 @@ export default function Hero() {
               </div>
 
               {/* Code Editor Body */}
-              <div className="p-5 font-mono text-xs sm:text-sm text-gray-300 leading-relaxed overflow-x-auto">
+              <div className="p-4 sm:p-5 pb-16 sm:pb-14 lg:pb-6 font-mono text-xs sm:text-sm text-gray-300 leading-relaxed overflow-x-auto">
                 <pre>
                   <code>
                     <span className="text-purple-400">const</span>{' '}
@@ -182,7 +182,7 @@ export default function Hero() {
             </div>
 
             {/* Floating Profile Image */}
-            <div className="absolute -bottom-10 right-2 sm:right-4 lg:-bottom-12 lg:-right-8 w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 lg:w-36 lg:h-36 rounded-2xl border-2 border-emerald-500/35 dark:border-cyan-500/30 bg-slate-950 p-1.5 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.8)] z-20 animate-float [animation-delay:1.5s]">
+            <div className="absolute -bottom-10 right-2 sm:right-4 lg:-bottom-12 lg:-right-4 xl:-right-8 w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 lg:w-36 lg:h-36 rounded-2xl border-2 border-emerald-500/35 dark:border-cyan-500/30 bg-slate-950 p-1.5 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.8)] z-20 animate-float [animation-delay:1.5s]">
               <div className="w-full h-full rounded-xl overflow-hidden">
                 <img
                   src="/profile-riffa.jpeg"
