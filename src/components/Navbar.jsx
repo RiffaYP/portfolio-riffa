@@ -21,6 +21,15 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen]);
+
   const handleNavClick = (e, href) => {
     e.preventDefault();
     setIsOpen(false);
@@ -32,7 +41,7 @@ export default function Navbar() {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
+        scrolled || isOpen
           ? 'glassmorphism py-3 shadow-md'
           : 'bg-transparent py-5'
       }`}
@@ -120,7 +129,7 @@ export default function Navbar() {
       {/* Mobile Drawer */}
       <div
         aria-hidden={!isOpen}
-        className={`md:hidden absolute top-full left-0 w-full glassmorphism shadow-xl transition-all duration-300 ease-in-out origin-top ${
+        className={`md:hidden absolute top-full left-0 w-full max-h-[calc(100vh-5rem)] overflow-y-auto glassmorphism shadow-xl transition-all duration-300 ease-in-out origin-top ${
           isOpen ? 'opacity-100 transform scale-y-100' : 'opacity-0 transform scale-y-0 pointer-events-none'
         }`}
       >
