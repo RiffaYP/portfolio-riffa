@@ -1,5 +1,6 @@
 import { ClipboardList, Award, Calendar, CircleDot } from 'lucide-react';
 import { EXPERIENCES } from '../data/portfolio';
+import Reveal from './Reveal';
 
 const EXPERIENCE_ICONS = {
   clipboard: <ClipboardList className="w-5 h-5" />,
@@ -16,18 +17,21 @@ export default function Experience() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold font-heading tracking-tight text-gray-900 dark:text-white">
-            Pengalaman Organisasi
-          </h2>
-          <div className="mt-2 h-1.5 w-16 bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full mx-auto" />
-          <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
-            Pengalaman kepanitiaan dan pelatihan yang melatih kemampuan organisasi, administrasi, serta keahlian teknis saya.
-          </p>
-        </div>
+        <Reveal>
+          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+            <h2 className="text-3xl sm:text-4xl font-bold font-heading tracking-tight text-gray-900 dark:text-white">
+              Pengalaman Organisasi
+            </h2>
+            <div className="mt-2 h-1.5 w-16 bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full mx-auto" />
+            <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
+              Pengalaman kepanitiaan dan pelatihan yang melatih kemampuan organisasi, administrasi, serta keahlian teknis saya.
+            </p>
+          </div>
+        </Reveal>
 
         {/* Timeline Layout */}
-        <div className="relative max-w-4xl mx-auto">
+        <Reveal delay={100}>
+          <div className="relative max-w-4xl mx-auto">
           {/* Vertical Line */}
           <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-gray-200 dark:bg-gray-800 -translate-x-1/2 hidden md:block" />
           <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-gray-200 dark:bg-gray-800 md:hidden" />
@@ -93,6 +97,7 @@ export default function Experience() {
           </div>
 
         </div>
+        </Reveal>
 
       </div>
     </section>

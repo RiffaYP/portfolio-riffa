@@ -1,5 +1,6 @@
 import { Code2, Wrench, BookOpen, ChevronRight, Terminal } from 'lucide-react';
 import { SKILL_CATEGORIES, SKILL_TOOLS } from '../data/portfolio';
+import Reveal from './Reveal';
 
 const CATEGORY_ICONS = {
   code: <Code2 className="w-6 h-6 text-emerald-500" />,
@@ -16,18 +17,21 @@ export default function Skills() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold font-heading tracking-tight text-gray-900 dark:text-white">
-            Keahlian & Kompetensi
-          </h2>
-          <div className="mt-2 h-1.5 w-16 bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full mx-auto" />
-          <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
-            Bahasa pemrograman, framework, dan kompetensi mata kuliah yang saya pelajari melalui perkuliahan dan proyek nyata.
-          </p>
-        </div>
+        <Reveal>
+          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+            <h2 className="text-3xl sm:text-4xl font-bold font-heading tracking-tight text-gray-900 dark:text-white">
+              Keahlian & Kompetensi
+            </h2>
+            <div className="mt-2 h-1.5 w-16 bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full mx-auto" />
+            <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
+              Bahasa pemrograman, framework, dan kompetensi mata kuliah yang saya pelajari melalui perkuliahan dan proyek nyata.
+            </p>
+          </div>
+        </Reveal>
 
         {/* Skills Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <Reveal delay={100}>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {SKILL_CATEGORIES.map((category, catIndex) => (
             <div
               key={catIndex}
@@ -67,28 +71,31 @@ export default function Skills() {
             </div>
           ))}
         </div>
+        </Reveal>
 
         {/* Tools & Lingkungan Kerja Bar */}
-        <div className="mt-10 p-6 rounded-3xl bg-white/90 dark:bg-dark-card/60 backdrop-blur-md border border-gray-200 dark:border-gray-800 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center space-x-3 flex-shrink-0">
-            <div className="p-2.5 rounded-xl bg-cyan-50 dark:bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">
-              <Terminal className="w-5 h-5" />
+        <Reveal delay={180}>
+          <div className="mt-10 p-6 rounded-3xl bg-white/90 dark:bg-dark-card/60 backdrop-blur-md border border-gray-200 dark:border-gray-800 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center space-x-3 flex-shrink-0">
+              <div className="p-2.5 rounded-xl bg-cyan-50 dark:bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">
+                <Terminal className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-bold font-heading text-gray-900 dark:text-white">
+                Tools &amp; Lingkungan Kerja
+              </h3>
             </div>
-            <h3 className="text-base font-bold font-heading text-gray-900 dark:text-white">
-              Tools &amp; Lingkungan Kerja
-            </h3>
+            <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2">
+              {SKILL_TOOLS.map((tool) => (
+                <span
+                  key={tool}
+                  className="text-xs font-mono font-medium px-3 py-1.5 rounded-xl bg-gray-100 dark:bg-slate-800/90 border border-gray-200 dark:border-cyan-500/20 text-gray-700 dark:text-slate-200 hover:border-cyan-500/50 transition-colors"
+                >
+                  {tool}
+                </span>
+              ))}
+            </div>
           </div>
-          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2">
-            {SKILL_TOOLS.map((tool) => (
-              <span
-                key={tool}
-                className="text-xs font-mono font-medium px-3 py-1.5 rounded-xl bg-gray-100 dark:bg-slate-800/90 border border-gray-200 dark:border-cyan-500/20 text-gray-700 dark:text-slate-200 hover:border-cyan-500/50 transition-colors"
-              >
-                {tool}
-              </span>
-            ))}
-          </div>
-        </div>
+        </Reveal>
 
       </div>
     </section>

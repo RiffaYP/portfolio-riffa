@@ -1,5 +1,6 @@
 import { GraduationCap, Code2, Cpu, Database, Brain } from 'lucide-react';
 import { ABOUT_INTERESTS } from '../data/portfolio';
+import Reveal from './Reveal';
 
 const INTEREST_ICONS = {
   code: <Code2 className="w-6 h-6 text-emerald-500" />,
@@ -18,18 +19,21 @@ export default function About() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold font-heading tracking-tight text-gray-900 dark:text-white">
-            Tentang Saya
-          </h2>
-          <div className="mt-2 h-1.5 w-16 bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full mx-auto" />
-          <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
-            Mengenal lebih dekat latar belakang akademis, minat bidang, dan motivasi saya.
-          </p>
-        </div>
+        <Reveal>
+          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+            <h2 className="text-3xl sm:text-4xl font-bold font-heading tracking-tight text-gray-900 dark:text-white">
+              Tentang Saya
+            </h2>
+            <div className="mt-2 h-1.5 w-16 bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full mx-auto" />
+            <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
+              Mengenal lebih dekat latar belakang akademis, minat bidang, dan motivasi saya.
+            </p>
+          </div>
+        </Reveal>
 
         {/* Content Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <Reveal delay={100}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
           {/* Left Bio Card */}
           <div className="lg:col-span-6 space-y-6">
@@ -92,6 +96,7 @@ export default function About() {
           </div>
 
         </div>
+        </Reveal>
 
       </div>
     </section>
