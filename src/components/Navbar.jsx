@@ -1,17 +1,23 @@
 import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Sun, Moon } from 'lucide-react';
 import { NAV_LINKS, PROFILE } from '../data/portfolio';
 import { scrollToSection } from '../utils/scroll';
+import { useTheme } from '../hooks/useTheme';
+import { useScrollSpy } from '../hooks/useScrollSpy';
+
+const SECTION_IDS = NAV_LINKS.map((link) => link.href.slice(1));
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { isDark, toggleTheme } = useTheme();
+  const { activeSection, scrollProgress } = useScrollSpy(SECTION_IDS);
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -21,6 +27,8 @@ export default function Navbar() {
     scrollToSection(href);
   };
 
+  const themeLabel = isDark ? 'Beralih ke mode terang' : 'Beralih ke mode gelap';
+
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
@@ -29,6 +37,14 @@ export default function Navbar() {
           : 'bg-transparent py-5'
       }`}
     >
+      {/* Scroll Progress Bar */}
+      <div className="absolute top-0 left-0 right-0 h-0.5 bg-transparent pointer-events-none" aria-hidden="true">
+        <div
+          className="h-full w-full bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 origin-left transition-transform duration-150 ease-out"
+          style={{ transform: `scaleX(${scrollProgress / 100})` }}
+        />
+      </div>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
@@ -49,23 +65,46 @@ export default function Navbar() {
 
           {/* Desktop Nav Links */}
           <div className="hidden md:flex items-center space-x-1">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
-                className="px-4 py-2 rounded-lg font-medium text-sm text-gray-700 hover:text-emerald-700 dark:text-gray-300 dark:hover:text-cyan-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
-              >
-                {link.name}
-              </a>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.href.slice(1);
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  aria-current={isActive ? 'location' : undefined}
+                  onClick={(e) => handleNavClick(e, link.href)}
+                  className={`px-4 py-2 rounded-lg text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                    isActive
+                      ? 'text-emerald-700 dark:text-cyan-300 bg-emerald-500/10 dark:bg-cyan-500/10 font-semibold'
+                      : 'font-medium text-gray-700 hover:text-emerald-700 dark:text-gray-300 dark:hover:text-cyan-300'
+                  }`}
+                >
+                  {link.name}
+                </a>
+              );
+            })}
           </div>
 
-          {/* Controls: Mobile Toggle */}
-          <div className="flex items-center space-x-4">
+          {/* Controls: Theme Toggle & Mobile Toggle */}
+          <div className="flex items-center space-x-2 sm:space-x-3">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={themeLabel}
+              title={themeLabel}
+              className="p-2.5 rounded-xl bg-gray-100/80 dark:bg-slate-800/80 border border-gray-200 dark:border-slate-700/80 hover:border-emerald-500/40 dark:hover:border-cyan-500/40 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+            >
+              {isDark ? (
+                <Sun className="w-5 h-5 text-amber-400" />
+              ) : (
+                <Moon className="w-5 h-5 text-slate-700" />
+              )}
+            </button>
+
             {/* Mobile Menu Button */}
             <div className="md:hidden">
               <button
+                type="button"
                 onClick={() => setIsOpen(!isOpen)}
                 className="p-2.5 rounded-xl text-gray-700 hover:text-emerald-700 dark:text-gray-300 dark:hover:text-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 transition-colors"
                 aria-label="Toggle menu"
@@ -86,17 +125,25 @@ export default function Navbar() {
         }`}
       >
         <div className="px-4 pt-2 pb-6 space-y-1 bg-white/90 dark:bg-dark-surface/90">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              tabIndex={isOpen ? 0 : -1}
-              onClick={(e) => handleNavClick(e, link.href)}
-              className="block px-4 py-3 rounded-xl font-medium text-base text-gray-800 hover:bg-emerald-500/10 hover:text-emerald-700 dark:text-gray-200 dark:hover:bg-cyan-500/10 dark:hover:text-cyan-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
-            >
-              {link.name}
-            </a>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const isActive = activeSection === link.href.slice(1);
+            return (
+              <a
+                key={link.name}
+                href={link.href}
+                tabIndex={isOpen ? 0 : -1}
+                aria-current={isActive ? 'location' : undefined}
+                onClick={(e) => handleNavClick(e, link.href)}
+                className={`block px-4 py-3 rounded-xl text-base transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                  isActive
+                    ? 'bg-emerald-500/15 dark:bg-cyan-500/15 text-emerald-700 dark:text-cyan-300 font-semibold'
+                    : 'font-medium text-gray-800 hover:bg-emerald-500/10 hover:text-emerald-700 dark:text-gray-200 dark:hover:bg-cyan-500/10 dark:hover:text-cyan-300'
+                }`}
+              >
+                {link.name}
+              </a>
+            );
+          })}
         </div>
       </div>
     </nav>
