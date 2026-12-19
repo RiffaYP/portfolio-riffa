@@ -10,6 +10,17 @@
     <meta name="author" content="Riffa Yudika Permana" />
     <meta name="keywords" content="Riffa Yudika Permana, Teknik Informatika, Universitas Lampung, UNILA, portofolio, web developer, pemrograman" />
     <meta name="theme-color" content="#0f172a" />
+    <script>
+      try {
+        const storedTheme = localStorage.getItem('theme');
+        const isLight = storedTheme === 'light';
+        document.documentElement.classList.toggle('dark', !isLight);
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) {
+          themeMeta.setAttribute('content', isLight ? '#f9fafb' : '#0f172a');
+        }
+      } catch {}
+    </script>
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
