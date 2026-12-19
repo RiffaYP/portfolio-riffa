@@ -26,7 +26,7 @@ export function useScrollSpy(sectionIds) {
       let current = sectionIds[0];
       for (const id of sectionIds) {
         const element = document.getElementById(id);
-        if (element && element.offsetTop <= scrollY + 140) {
+        if (element && element.getBoundingClientRect().top + scrollY <= scrollY + 140) {
           current = id;
         }
       }

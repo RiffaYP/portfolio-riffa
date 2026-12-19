@@ -1,7 +1,7 @@
 /**
  * Scroll smoothly to a section selector with an optional fixed-navbar offset.
  */
-export function scrollToSection(href, offset = 80) {
+export function scrollToSection(href, offset = 88) {
   const element = document.querySelector(href);
   if (!element) return;
 
