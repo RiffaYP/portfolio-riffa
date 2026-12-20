@@ -1,8 +1,13 @@
 import { Terminal, FileText, ArrowRight, Brain, Code, Database, Cpu } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
+import { TRANSLATIONS } from '../data/translations';
 import { scrollToSection } from '../utils/scroll';
+import { useLanguage } from '../hooks/useLanguage';
 
 export default function Hero() {
+  const { lang } = useLanguage();
+  const t = TRANSLATIONS[lang].hero;
+
   const handleViewProjects = (e) => {
     e.preventDefault();
     scrollToSection('#projects');
@@ -43,22 +48,22 @@ export default function Hero() {
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
             <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-semibold text-xs uppercase tracking-wider animate-pulse-slow">
               <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              <span>Portofolio Mahasiswa Informatika</span>
+              <span>{t.badge}</span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight">
-              Hai, saya <br />
+              {t.greeting} <br />
               <span className="bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 bg-clip-text text-transparent">
                 {PROFILE.name}
               </span>
             </h1>
 
             <p className="text-xl sm:text-2xl font-bold font-heading text-gray-700 dark:text-gray-300">
-              Mahasiswa Teknik Informatika
+              {t.role}
             </p>
 
             <p className="text-base sm:text-lg text-gray-600 dark:text-gray-400 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              Saya adalah mahasiswa Program Studi Teknik Informatika Universitas Lampung yang tertarik pada pemrograman, pengembangan web, basis data, dan sistem komputer. Saat ini saya terus mengembangkan kemampuan melalui perkuliahan, tugas, dan proyek mandiri.
+              {t.intro}
             </p>
 
             {/* CTA Buttons */}
@@ -68,7 +73,7 @@ export default function Hero() {
                 onClick={handleViewProjects}
                 className="w-full sm:w-auto px-8 py-3.5 rounded-xl font-semibold bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white shadow-lg shadow-emerald-500/20 hover:shadow-xl hover:shadow-emerald-500/30 hover:-translate-y-0.5 transition-all text-center flex items-center justify-center gap-2 group cursor-pointer"
               >
-                Lihat Proyek
+                {t.viewProjects}
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </a>
 
@@ -79,7 +84,7 @@ export default function Hero() {
                 className="w-full sm:w-auto px-8 py-3.5 rounded-xl font-semibold bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <FileText className="w-4 h-4 text-emerald-500 dark:text-cyan-400" />
-                Unduh CV
+                {t.downloadCv}
               </a>
 
               <a
@@ -91,7 +96,7 @@ export default function Hero() {
                 <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
                   <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.137 20.162 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
                 </svg>
-                GitHub
+                {t.github}
               </a>
             </div>
           </div>
@@ -169,13 +174,13 @@ export default function Hero() {
                     &#125;;
                     <br />
                     <br />
-                    <span className="text-gray-500">// Siap berkolaborasi dan belajar!</span>
+                    <span className="text-gray-500">{t.terminalComment}</span>
                     <br />
                     <span className="text-purple-400">console</span>.
                     <span className="text-blue-400">log</span>(
                     <span className="text-blue-400">student</span>.
                     <span className="text-emerald-400">name</span> +{' '}
-                    <span className="text-emerald-400">' siap berkarya!'</span>);
+                    <span className="text-emerald-400">&apos;{t.terminalOutput}&apos;</span>);
                   </code>
                 </pre>
               </div>
