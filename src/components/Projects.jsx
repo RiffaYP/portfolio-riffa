@@ -92,7 +92,7 @@ export default function Projects() {
                       type="button"
                       onClick={() => setSelectedProjectId(project.id)}
                       aria-label={`${t.details}: ${project.title}`}
-                      className="w-full rounded-2xl bg-white dark:bg-slate-900/60 p-4 border border-gray-100 dark:border-gray-800 flex items-center justify-center mb-6 cursor-pointer hover:border-emerald-500/40 dark:hover:border-cyan-500/40 transition-colors"
+                      className="w-full rounded-2xl bg-white dark:bg-slate-900/60 p-4 border border-gray-100 dark:border-gray-800 flex items-center justify-center mb-6 cursor-pointer hover:border-emerald-500/40 dark:hover:border-cyan-500/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                     >
                       <ProjectIllustration projectId={project.id} />
                     </button>
@@ -168,7 +168,7 @@ export default function Projects() {
                           href={project.live}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-4 py-2 text-xs font-bold rounded-xl bg-gray-900 hover:bg-emerald-600 dark:bg-gray-800 dark:hover:bg-cyan-600 text-white transition-colors duration-300 inline-flex items-center gap-1.5"
+                          className="ml-auto px-4 py-2 text-xs font-bold rounded-xl bg-gray-900 hover:bg-emerald-600 dark:bg-gray-800 dark:hover:bg-cyan-600 text-white transition-colors duration-300 inline-flex items-center gap-1.5"
                         >
                           {t.openWebsite}
                           <ExternalLink className="w-3.5 h-3.5" />
@@ -178,7 +178,7 @@ export default function Projects() {
                           href={project.repo}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-4 py-2 text-xs font-bold rounded-xl bg-gray-900 hover:bg-emerald-600 dark:bg-gray-800 dark:hover:bg-cyan-600 text-white transition-colors duration-300 inline-flex items-center gap-1.5"
+                          className="ml-auto px-4 py-2 text-xs font-bold rounded-xl bg-gray-900 hover:bg-emerald-600 dark:bg-gray-800 dark:hover:bg-cyan-600 text-white transition-colors duration-300 inline-flex items-center gap-1.5"
                         >
                           {t.viewRepo}
                           <ExternalLink className="w-3.5 h-3.5" />
@@ -188,14 +188,14 @@ export default function Projects() {
                           href={project.video}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-4 py-2 text-xs font-bold rounded-xl bg-gray-900 hover:bg-indigo-600 dark:bg-gray-800 dark:hover:bg-indigo-600 text-white transition-colors duration-300 inline-flex items-center gap-1.5"
+                          className="ml-auto px-4 py-2 text-xs font-bold rounded-xl bg-gray-900 hover:bg-indigo-600 dark:bg-gray-800 dark:hover:bg-indigo-600 text-white transition-colors duration-300 inline-flex items-center gap-1.5"
                         >
                           <Video className="w-3.5 h-3.5" />
                           {t.watchVideo}
                           <ExternalLink className="w-3.5 h-3.5" />
                         </a>
                       ) : (
-                        <div className="px-3 py-1.5 text-xs font-semibold rounded-xl bg-gray-100 dark:bg-slate-900/60 text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-gray-800">
+                        <div className="ml-auto px-3 py-1.5 text-xs font-semibold rounded-xl bg-gray-100 dark:bg-slate-900/60 text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-gray-800">
                           {t.noRepo}
                         </div>
                       )}
