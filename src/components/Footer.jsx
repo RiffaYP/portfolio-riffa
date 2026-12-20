@@ -1,8 +1,13 @@
 import { ArrowUp } from 'lucide-react';
 import { NAV_LINKS, PROFILE } from '../data/portfolio';
+import { TRANSLATIONS } from '../data/translations';
 import { scrollToSection } from '../utils/scroll';
+import { useLanguage } from '../hooks/useLanguage';
 
 export default function Footer() {
+  const { lang } = useLanguage();
+  const t = TRANSLATIONS[lang].footer;
+
   const handleScrollToTop = () => {
     window.scrollTo({
       top: 0,
@@ -26,7 +31,7 @@ export default function Footer() {
               {PROFILE.name}
             </div>
             <p className="text-xs text-gray-500 dark:text-gray-400">
-              Mahasiswa Teknik Informatika • Universitas Lampung
+              {t.subtitle}
             </p>
           </div>
 
@@ -34,12 +39,12 @@ export default function Footer() {
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
             {NAV_LINKS.map((link) => (
               <a
-                key={link.name}
+                key={link.id}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
                 className="text-xs font-semibold hover:text-emerald-500 dark:hover:text-cyan-400 transition-colors"
               >
-                {link.name}
+                {link.label[lang]}
               </a>
             ))}
           </div>
@@ -50,7 +55,7 @@ export default function Footer() {
               type="button"
               onClick={handleScrollToTop}
               className="p-3 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-emerald-500 hover:text-white dark:hover:bg-cyan-500 text-gray-700 dark:text-gray-300 shadow-sm hover:shadow transition-all cursor-pointer"
-              aria-label="Back to top"
+              aria-label={t.backToTop}
             >
               <ArrowUp className="w-4 h-4" />
             </button>
@@ -64,7 +69,7 @@ export default function Footer() {
         {/* Copyright */}
         <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 gap-4">
           <div className="text-center sm:text-left">
-            © {new Date().getFullYear()} {PROFILE.name}. Hak cipta dilindungi.
+            © {new Date().getFullYear()} {PROFILE.name}. {t.rights}
           </div>
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
             <a
@@ -73,14 +78,14 @@ export default function Footer() {
               rel="noopener noreferrer"
               className="hover:text-emerald-500 transition-colors"
             >
-              GitHub
+              {t.github}
             </a>
             <span>•</span>
             <a
               href={`mailto:${PROFILE.email}`}
               className="hover:text-emerald-500 transition-colors"
             >
-              Email
+              {t.email}
             </a>
             <span>•</span>
             <span>{PROFILE.location}</span>
