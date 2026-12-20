@@ -82,6 +82,24 @@ export default function Footer() {
             </a>
             <span>•</span>
             <a
+              href={PROFILE.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-sky-500 transition-colors"
+            >
+              {t.linkedin}
+            </a>
+            <span>•</span>
+            <a
+              href={PROFILE.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-pink-500 transition-colors"
+            >
+              {t.instagram}
+            </a>
+            <span>•</span>
+            <a
               href={`mailto:${PROFILE.email}`}
               className="hover:text-emerald-500 transition-colors"
             >
