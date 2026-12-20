@@ -30,8 +30,15 @@ export default function Navbar() {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') setIsOpen(false);
     };
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) setIsOpen(false);
+    };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleResize, { passive: true });
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
+    };
   }, [isOpen]);
 
   const handleNavClick = (e, href) => {
@@ -43,13 +50,21 @@ export default function Navbar() {
   const themeLabel = isDark ? t.toggleThemeToLight : t.toggleThemeToDark;
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled || isOpen
-          ? 'glassmorphism py-3 shadow-md'
-          : 'bg-transparent py-5'
-      }`}
-    >
+    <>
+      {isOpen && (
+        <div
+          aria-hidden="true"
+          onClick={() => setIsOpen(false)}
+          className="lg:hidden fixed inset-0 z-40 bg-slate-950/30 backdrop-blur-[1px]"
+        />
+      )}
+      <nav
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          scrolled || isOpen
+            ? 'glassmorphism py-3 shadow-md'
+            : 'bg-transparent py-5'
+        }`}
+      >
       {/* Scroll Progress Bar */}
       <div className="absolute top-0 left-0 right-0 h-0.5 bg-transparent pointer-events-none" aria-hidden="true">
         <div
@@ -143,7 +158,7 @@ export default function Navbar() {
       {/* Mobile Drawer */}
       <div
         aria-hidden={!isOpen}
-        className={`lg:hidden absolute top-full left-0 w-full max-h-[calc(100vh-5rem)] overflow-y-auto glassmorphism shadow-xl transition-all duration-300 ease-in-out origin-top ${
+        className={`lg:hidden absolute top-full left-0 w-full max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain glassmorphism shadow-xl transition-all duration-300 ease-in-out origin-top ${
           isOpen ? 'opacity-100 transform scale-y-100' : 'opacity-0 transform scale-y-0 pointer-events-none'
         }`}
       >
@@ -170,5 +185,6 @@ export default function Navbar() {
         </div>
       </div>
     </nav>
+    </>
   );
 }
