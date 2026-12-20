@@ -62,7 +62,7 @@ export default function Skills() {
                       <div className="mt-1 flex-shrink-0">
                         <ChevronRight className={`w-4 h-4 group-hover:translate-x-0.5 transition-transform ${category.chevronColorClass}`} />
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <div className="font-bold text-sm text-slate-900 dark:text-white">
                           {skill.name}
                         </div>

@@ -47,7 +47,7 @@ export default function Education() {
                 <div>
                   {/* Card Header */}
                   <div className="flex items-start justify-between mb-6">
-                    <div className="flex items-center space-x-4">
+                    <div className="flex items-center gap-3 sm:gap-4">
                       <div className="p-3 bg-white dark:bg-slate-900/70 rounded-2xl shadow-md text-emerald-500 dark:text-cyan-400 flex-shrink-0">
                         {EDUCATION_ICONS[edu.iconKey]}
                       </div>
@@ -55,7 +55,7 @@ export default function Education() {
                         <span className="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-cyan-400">
                           {edu.tag[lang]}
                         </span>
-                        <h3 className="text-xl font-bold font-heading text-gray-900 dark:text-white mt-0.5">
+                        <h3 className="text-lg sm:text-xl font-bold font-heading text-gray-900 dark:text-white mt-0.5 break-words">
                           {edu.institution}
                         </h3>
                       </div>

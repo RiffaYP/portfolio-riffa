@@ -45,12 +45,12 @@ export default function About() {
                 {/* Decorative circle */}
                 <div className="absolute -top-12 -right-12 w-24 h-24 rounded-full bg-emerald-500/10 blur-xl" />
 
-                <div className="flex items-center space-x-4 mb-6">
+                <div className="flex items-center gap-3 sm:gap-4 mb-6">
                   <div className="p-3.5 bg-emerald-100 dark:bg-emerald-500/10 rounded-2xl text-emerald-600 dark:text-emerald-400 flex-shrink-0">
                     <GraduationCap className="w-8 h-8" />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="text-xl font-bold font-heading text-gray-900 dark:text-white">
+                    <h3 className="text-lg sm:text-xl font-bold font-heading text-gray-900 dark:text-white">
                       {PROFILE.name}
                     </h3>
                     <p className="text-sm font-semibold text-gray-500 dark:text-gray-400">

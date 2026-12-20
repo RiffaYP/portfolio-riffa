@@ -71,10 +71,10 @@ export default function Experience() {
                         </div>
                       </div>
 
-                      <h3 className="text-lg font-bold font-heading text-gray-900 dark:text-white">
+                      <h3 className="text-lg font-bold font-heading text-gray-900 dark:text-white min-w-0 break-words">
                         {exp.role[lang]}
                       </h3>
-                      <h4 className="text-sm font-semibold text-gray-500 dark:text-cyan-400/90 mb-4">
+                      <h4 className="text-sm font-semibold text-gray-500 dark:text-cyan-400/90 mb-4 min-w-0 break-words">
                         {exp.organization[lang]}
                       </h4>
 
