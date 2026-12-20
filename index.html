@@ -19,6 +19,9 @@
         if (themeMeta) {
           themeMeta.setAttribute('content', isLight ? '#f9fafb' : '#0f172a');
         }
+        if (localStorage.getItem('lang') === 'en') {
+          document.documentElement.lang = 'en';
+        }
       } catch {}
     </script>
 
