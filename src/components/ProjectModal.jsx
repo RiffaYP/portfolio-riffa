@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { X, ExternalLink, Video, CheckCircle2, Sparkles, Layers } from 'lucide-react';
 import ProjectIllustration from './ProjectIllustration';
 import { useLanguage } from '../hooks/useLanguage';
+import { PROJECT_BANNER_THEMES } from '../data/portfolio';
 import { TRANSLATIONS } from '../data/translations';
 
 const GITHUB_ICON = (
@@ -16,7 +17,8 @@ const GITHUB_ICON = (
 
 export default function ProjectModal({ project, onClose }) {
   const { lang } = useLanguage();
-  const t = TRANSLATIONS[lang].projects.modal;
+  const projectsT = TRANSLATIONS[lang].projects;
+  const t = projectsT.modal;
 
   useEffect(() => {
     if (!project) return undefined;
@@ -45,7 +47,7 @@ export default function ProjectModal({ project, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-slate-950/75 backdrop-blur-sm"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-slate-950/75 backdrop-blur-sm animate-modal-backdrop"
       onClick={onClose}
       role="presentation"
     >
@@ -54,7 +56,7 @@ export default function ProjectModal({ project, onClose }) {
         aria-modal="true"
         aria-labelledby="project-modal-title"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl max-h-[90dvh] flex flex-col overflow-hidden rounded-2xl sm:rounded-3xl bg-white dark:bg-dark-card border border-gray-200 dark:border-gray-700 shadow-2xl text-gray-900 dark:text-gray-100"
+        className="w-full max-w-2xl max-h-[90dvh] flex flex-col overflow-hidden rounded-2xl sm:rounded-3xl bg-white dark:bg-dark-card border border-gray-200 dark:border-gray-700 shadow-2xl text-gray-900 dark:text-gray-100 animate-modal-panel"
       >
         {/* Header */}
         <div className="flex items-start justify-between gap-4 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-gray-200 dark:border-gray-800 flex-shrink-0">
@@ -63,6 +65,12 @@ export default function ProjectModal({ project, onClose }) {
               <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300">
                 {project.category}
               </span>
+              {project.featured && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300">
+                  <Sparkles className="w-3 h-3" />
+                  {projectsT.featured}
+                </span>
+              )}
               {label && (
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 dark:bg-blue-500/15 text-blue-800 dark:text-blue-300">
                   {label}
@@ -94,8 +102,18 @@ export default function ProjectModal({ project, onClose }) {
         {/* Scrollable Body */}
         <div className="overflow-y-auto overscroll-contain px-4 sm:px-6 py-4 sm:py-5 space-y-5 sm:space-y-6 flex-1">
           {/* Illustration */}
-          <div className="w-full rounded-2xl bg-gray-50 dark:bg-slate-900/60 p-3 sm:p-4 border border-gray-100 dark:border-gray-800 flex items-center justify-center [&_svg]:h-24 sm:[&_svg]:h-32">
-            <ProjectIllustration projectId={project.id} />
+          <div
+            className={`relative overflow-hidden w-full rounded-2xl p-3 sm:p-4 border flex items-center justify-center [&_svg]:h-24 sm:[&_svg]:h-32 ${
+              PROJECT_BANNER_THEMES[project.theme] || PROJECT_BANNER_THEMES.emerald
+            }`}
+          >
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 opacity-40 dark:opacity-25 bg-[radial-gradient(circle_at_1px_1px,currentColor_1px,transparent_0)] [background-size:16px_16px] text-gray-400/50 dark:text-slate-400/40 pointer-events-none"
+            />
+            <div className="relative z-10 w-full">
+              <ProjectIllustration projectId={project.id} />
+            </div>
           </div>
 
           {/* Overview */}
