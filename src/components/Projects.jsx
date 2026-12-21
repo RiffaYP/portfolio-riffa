@@ -1,6 +1,6 @@
 ﻿import { useState } from 'react';
-import { ExternalLink, Dumbbell, Joystick, Wind, BookOpen, Users, Video, Gamepad2, Swords, Crosshair, Eye } from 'lucide-react';
-import { PROJECT_CATEGORIES, PROJECTS } from '../data/portfolio';
+import { ExternalLink, Dumbbell, Joystick, Wind, BookOpen, Users, Video, Gamepad2, Swords, Crosshair, Eye, Sparkles } from 'lucide-react';
+import { PROJECT_CATEGORIES, PROJECT_BANNER_THEMES, PROJECTS } from '../data/portfolio';
 import { TRANSLATIONS } from '../data/translations';
 import { useLanguage } from '../hooks/useLanguage';
 import ProjectIllustration from './ProjectIllustration';
@@ -55,20 +55,36 @@ export default function Projects() {
 
           {/* Category Filter */}
           <div className="flex flex-wrap justify-center gap-2 mb-12">
-            {PROJECT_CATEGORIES.map((cat) => (
-              <button
-                key={cat.key}
-                type="button"
-                onClick={() => setFilter(cat.key)}
-                className={`px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer focus-visible:ring-2 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-dark-surface ${
-                  filter === cat.key
-                    ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md shadow-emerald-500/20'
-                    : 'bg-gray-100 dark:bg-dark-card text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white border border-gray-200 dark:border-gray-800'
-                }`}
-              >
-                {cat.label[lang]}
-              </button>
-            ))}
+            {PROJECT_CATEGORIES.map((cat) => {
+              const count =
+                cat.key === 'all'
+                  ? PROJECTS.length
+                  : PROJECTS.filter((p) => p.category === cat.key).length;
+              const isSelected = filter === cat.key;
+              return (
+                <button
+                  key={cat.key}
+                  type="button"
+                  onClick={() => setFilter(cat.key)}
+                  className={`inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer focus-visible:ring-2 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-dark-surface ${
+                    isSelected
+                      ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md shadow-emerald-500/20'
+                      : 'bg-gray-100 dark:bg-dark-card text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white border border-gray-200 dark:border-gray-800'
+                  }`}
+                >
+                  <span>{cat.label[lang]}</span>
+                  <span
+                    className={`px-1.5 py-0.5 rounded-md text-xs font-bold leading-none ${
+                      isSelected
+                        ? 'bg-white/25 text-white'
+                        : 'bg-gray-200/80 dark:bg-slate-800 text-gray-600 dark:text-gray-300'
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </Reveal>
 
@@ -92,9 +108,27 @@ export default function Projects() {
                       type="button"
                       onClick={() => setSelectedProjectId(project.id)}
                       aria-label={`${t.details}: ${project.title}`}
-                      className="w-full rounded-2xl bg-white dark:bg-slate-900/60 p-4 border border-gray-100 dark:border-gray-800 flex items-center justify-center mb-6 cursor-pointer hover:border-emerald-500/40 dark:hover:border-cyan-500/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+                      className={`relative overflow-hidden w-full rounded-2xl p-5 border flex items-center justify-center mb-6 cursor-pointer transition-all duration-300 group-hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                        PROJECT_BANNER_THEMES[project.theme] || PROJECT_BANNER_THEMES.emerald
+                      }`}
                     >
-                      <ProjectIllustration projectId={project.id} />
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 opacity-40 dark:opacity-25 bg-[radial-gradient(circle_at_1px_1px,currentColor_1px,transparent_0)] [background-size:16px_16px] text-gray-400/50 dark:text-slate-400/40 pointer-events-none"
+                      />
+                      {project.featured && (
+                        <span className="absolute top-3 left-3 z-10 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/90 dark:bg-slate-900/90 text-emerald-700 dark:text-cyan-300 border border-emerald-200/80 dark:border-cyan-500/30 shadow-xs">
+                          <Sparkles className="w-3 h-3" />
+                          {t.featured}
+                        </span>
+                      )}
+                      <div className="relative z-10 w-full">
+                        <ProjectIllustration projectId={project.id} />
+                      </div>
+                      <span className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white/90 dark:bg-slate-900/90 text-gray-700 dark:text-gray-200 border border-gray-200/80 dark:border-slate-700/80 shadow-xs opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 pointer-events-none">
+                        <Eye className="w-3 h-3" />
+                        {t.clickHint}
+                      </span>
                     </button>
 
                     {/* Info */}
