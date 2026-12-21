@@ -1,19 +1,94 @@
-import { Terminal, FileText, ArrowRight, Brain, Code, Database, Cpu } from 'lucide-react';
-import { PROFILE } from '../data/portfolio';
+import { useState } from 'react';
+import { Terminal, FileText, ArrowRight, Brain, Code, Database, Cpu, Play, Copy, Check } from 'lucide-react';
+import { PROFILE, PROJECTS, SKILL_CATEGORIES } from '../data/portfolio';
 import { TRANSLATIONS } from '../data/translations';
 import { scrollToSection } from '../utils/scroll';
 import { useLanguage } from '../hooks/useLanguage';
 
+const buildProfileSnippet = (comment, output) =>
+  [
+    'const student = {',
+    "  name: 'Riffa Yudika Permana',",
+    "  major: 'Informatics Engineering',",
+    "  university: 'Universitas Lampung',",
+    '  expectedGrad: 2028,',
+    '  interests: [',
+    "    'Web Dev', 'Programming',",
+    "    'Databases', 'Computer Systems',",
+    "    'Software Development'",
+    '  ],',
+    '  skills: {',
+    "    languages: ['C++', 'Java', 'Python', 'PHP', 'JS'],",
+    "    frameworks: ['React', 'Tailwind', 'Laravel', 'Flutter'],",
+    "    graphics: ['Three.js', 'Canvas', 'raylib']",
+    '  },',
+    '  openToCollaborate: true',
+    '};',
+    '',
+    comment,
+    `console.log(student.name + '${output}');`,
+  ].join('\n');
+
 export default function Hero() {
   const { lang } = useLanguage();
   const t = TRANSLATIONS[lang].hero;
+  const [copiedCode, setCopiedCode] = useState(false);
+  const [showOutput, setShowOutput] = useState(false);
+  const [runCount, setRunCount] = useState(0);
 
   const handleViewProjects = (e) => {
     e.preventDefault();
     scrollToSection('#projects');
   };
 
+  const handleCopyCode = async () => {
+    try {
+      if (!navigator.clipboard?.writeText) return;
+      await navigator.clipboard.writeText(buildProfileSnippet(t.terminalComment, t.terminalOutput));
+      setCopiedCode(true);
+      setTimeout(() => setCopiedCode(false), 2000);
+    } catch {
+      // Abaikan jika izin clipboard ditolak browser
+    }
+  };
 
+  const handleRunCode = () => {
+    if (showOutput) {
+      setShowOutput(false);
+    } else {
+      setRunCount((prev) => prev + 1);
+      setShowOutput(true);
+    }
+  };
+
+  const codeLines = [
+    <><span className="text-purple-400">const</span> <span className="text-blue-400">student</span> = &#123;</>,
+    <>&nbsp;&nbsp;name: <span className="text-emerald-400">&apos;Riffa Yudika Permana&apos;</span>,</>,
+    <>&nbsp;&nbsp;major: <span className="text-emerald-400">&apos;Informatics Engineering&apos;</span>,</>,
+    <>&nbsp;&nbsp;university: <span className="text-emerald-400">&apos;Universitas Lampung&apos;</span>,</>,
+    <>&nbsp;&nbsp;expectedGrad: <span className="text-cyan-400">2028</span>,</>,
+    <>&nbsp;&nbsp;interests: [</>,
+    <>&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-emerald-400">&apos;Web Dev&apos;</span>, <span className="text-emerald-400">&apos;Programming&apos;</span>,</>,
+    <>&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-emerald-400">&apos;Databases&apos;</span>, <span className="text-emerald-400">&apos;Computer Systems&apos;</span>,</>,
+    <>&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-emerald-400">&apos;Software Development&apos;</span></>,
+    <>&nbsp;&nbsp;],</>,
+    <>&nbsp;&nbsp;skills: &#123;</>,
+    <>&nbsp;&nbsp;&nbsp;&nbsp;languages: [<span className="text-yellow-400">&apos;C++&apos;</span>, <span className="text-yellow-400">&apos;Java&apos;</span>, <span className="text-yellow-400">&apos;Python&apos;</span>, <span className="text-yellow-400">&apos;PHP&apos;</span>, <span className="text-yellow-400">&apos;JS&apos;</span>],</>,
+    <>&nbsp;&nbsp;&nbsp;&nbsp;frameworks: [<span className="text-teal-400">&apos;React&apos;</span>, <span className="text-teal-400">&apos;Tailwind&apos;</span>, <span className="text-teal-400">&apos;Laravel&apos;</span>, <span className="text-teal-400">&apos;Flutter&apos;</span>],</>,
+    <>&nbsp;&nbsp;&nbsp;&nbsp;graphics: [<span className="text-cyan-400">&apos;Three.js&apos;</span>, <span className="text-cyan-400">&apos;Canvas&apos;</span>, <span className="text-cyan-400">&apos;raylib&apos;</span>]</>,
+    <>&nbsp;&nbsp;&#125;,</>,
+    <>&nbsp;&nbsp;openToCollaborate: <span className="text-orange-400">true</span></>,
+    <>&#125;;</>,
+    <>&nbsp;</>,
+    <><span className="text-gray-500">{t.terminalComment}</span></>,
+    <><span className="text-purple-400">console</span>.<span className="text-blue-400">log</span>(<span className="text-blue-400">student</span>.<span className="text-emerald-400">name</span> + <span className="text-emerald-400">&apos;{t.terminalOutput}&apos;</span>);</>,
+  ];
+
+  const stats = [
+    { value: PROJECTS.length, label: t.stats.projectsLabel },
+    { value: SKILL_CATEGORIES[0].skills.length, label: t.stats.languagesLabel },
+    { value: t.stats.campusValue, label: t.stats.campusLabel },
+  ];
 
   return (
     <section
@@ -46,8 +121,11 @@ export default function Hero() {
 
           {/* Hero Left Content */}
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-            <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-semibold text-xs uppercase tracking-wider animate-pulse-slow">
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+            <div className="inline-flex items-center space-x-2.5 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-semibold text-xs uppercase tracking-wider">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+              </span>
               <span>{t.badge}</span>
             </div>
 
@@ -128,6 +206,23 @@ export default function Hero() {
                 Instagram
               </a>
             </div>
+
+            {/* Quick Stats Strip */}
+            <div className="grid grid-cols-3 gap-2.5 sm:gap-3 pt-4 border-t border-gray-200/80 dark:border-slate-800/80 max-w-md mx-auto lg:mx-0">
+              {stats.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="p-2.5 sm:p-3 rounded-2xl bg-white/80 dark:bg-slate-800/50 border border-gray-200/80 dark:border-slate-700/60 shadow-xs text-center lg:text-left"
+                >
+                  <div className="font-heading font-extrabold text-base sm:text-xl bg-gradient-to-r from-emerald-600 to-cyan-600 dark:from-emerald-400 dark:to-cyan-400 bg-clip-text text-transparent leading-tight">
+                    {stat.value}
+                  </div>
+                  <div className="text-[11px] sm:text-xs font-medium text-gray-500 dark:text-gray-400 mt-0.5 truncate">
+                    {stat.label}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Hero Right Code Visual */}
@@ -136,83 +231,90 @@ export default function Hero() {
             <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-cyan-500/10 to-emerald-500/10 blur-xl opacity-40" />
             <div className="relative w-full rounded-2xl bg-slate-950 border border-cyan-500/20 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] overflow-hidden">
               {/* Terminal Title Bar */}
-              <div className="flex items-center justify-between px-4 py-3 bg-slate-950 border-b border-slate-900">
-                <div className="flex items-center space-x-1.5">
-                  <div className="w-3.5 h-3.5 rounded-full bg-red-500" />
-                  <div className="w-3.5 h-3.5 rounded-full bg-yellow-500" />
-                  <div className="w-3.5 h-3.5 rounded-full bg-green-500" />
+              <div className="flex items-center justify-between gap-2 px-3.5 sm:px-4 py-2.5 bg-slate-900/90 border-b border-slate-800">
+                <div className="flex items-center space-x-1.5 flex-shrink-0">
+                  <div className="w-3 h-3 rounded-full bg-red-500" />
+                  <div className="w-3 h-3 rounded-full bg-yellow-500" />
+                  <div className="w-3 h-3 rounded-full bg-green-500" />
                 </div>
-                <div className="flex items-center space-x-1 text-xs text-gray-400 font-mono">
-                  <Terminal className="w-3.5 h-3.5 text-cyan-500" />
-                  <span>riffa_profile.js</span>
+                <div className="flex items-center space-x-1.5 text-xs text-gray-400 font-mono min-w-0">
+                  <Terminal className="w-3.5 h-3.5 text-cyan-400 flex-shrink-0" />
+                  <span className="truncate">riffa_profile.js</span>
                 </div>
-                <div className="w-10" />
+                <div className="flex items-center gap-1.5 flex-shrink-0">
+                  <button
+                    type="button"
+                    onClick={handleRunCode}
+                    aria-label={t.terminal.runAria}
+                    className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer ${
+                      showOutput
+                        ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                        : 'bg-slate-800 hover:bg-emerald-500/20 text-emerald-400 border border-slate-700 hover:border-emerald-500/40'
+                    }`}
+                  >
+                    <Play className="w-3 h-3 fill-current" />
+                    <span className="hidden sm:inline">{t.terminal.run}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleCopyCode}
+                    aria-label={t.terminal.copyAria}
+                    title={copiedCode ? t.terminal.copied : t.terminal.copyAria}
+                    className="p-1 rounded-md bg-slate-800 hover:bg-slate-700 text-gray-300 hover:text-cyan-300 border border-slate-700 transition-colors cursor-pointer"
+                  >
+                    {copiedCode ? (
+                      <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" />
+                    )}
+                  </button>
+                </div>
               </div>
 
               {/* Code Editor Body */}
-              <div className="p-4 sm:p-5 pb-16 sm:pb-20 md:pb-24 lg:pb-20 font-mono text-xs sm:text-sm text-gray-300 leading-relaxed overflow-x-auto">
-                <pre>
-                  <code>
-                    <span className="text-purple-400">const</span>{' '}
-                    <span className="text-blue-400">student</span> = &#123;
-                    <br />
-                    &nbsp;&nbsp;name:{' '}
-                    <span className="text-emerald-400">
-                      'Riffa Yudika Permana'
-                    </span>
-                    ,<br />
-                    &nbsp;&nbsp;major:{' '}
-                    <span className="text-emerald-400">
-                      'Informatics Engineering'
-                    </span>
-                    ,<br />
-                    &nbsp;&nbsp;university:{' '}
-                    <span className="text-emerald-400">
-                      'Universitas Lampung'
-                    </span>
-                    ,<br />
-                    &nbsp;&nbsp;expectedGrad:{' '}
-                    <span className="text-cyan-400">2028</span>,<br />
-                    &nbsp;&nbsp;interests: [<br />
-                    &nbsp;&nbsp;&nbsp;&nbsp;
-                    <span className="text-emerald-400">'Web Dev'</span>,{' '}
-                    <span className="text-emerald-400">'Programming'</span>,
-                    <br />
-                    &nbsp;&nbsp;&nbsp;&nbsp;
-                    <span className="text-emerald-400">'Databases'</span>,{' '}
-                    <span className="text-emerald-400">'Computer Systems'</span>
-                    ,<br />
-                    &nbsp;&nbsp;&nbsp;&nbsp;
-                    <span className="text-emerald-400">'Software Development'</span>
-                    <br />
-                    &nbsp;&nbsp;],
-                    <br />
-                    &nbsp;&nbsp;skills: &#123;
-                    <br />
-                    &nbsp;&nbsp;&nbsp;&nbsp;languages: [<span className="text-yellow-400">'C++'</span>, <span className="text-yellow-400">'Java'</span>, <span className="text-yellow-400">'Python'</span>, <span className="text-yellow-400">'PHP'</span>, <span className="text-yellow-400">'JS'</span>],
-                    <br />
-                    &nbsp;&nbsp;&nbsp;&nbsp;frameworks: [<span className="text-teal-400">'React'</span>, <span className="text-teal-400">'Tailwind'</span>, <span className="text-teal-400">'Laravel'</span>, <span className="text-teal-400">'Flutter'</span>],
-                    <br />
-                    &nbsp;&nbsp;&nbsp;&nbsp;graphics: [<span className="text-cyan-400">'Three.js'</span>, <span className="text-cyan-400">'Canvas'</span>, <span className="text-cyan-400">'raylib'</span>]
-                    <br />
-                    &nbsp;&nbsp;&#125;,
-                    <br />
-                    &nbsp;&nbsp;openToCollaborate:{' '}
-                    <span className="text-orange-400">true</span>
-                    <br />
-                    &#125;;
-                    <br />
-                    <br />
-                    <span className="text-gray-500">{t.terminalComment}</span>
-                    <br />
-                    <span className="text-purple-400">console</span>.
-                    <span className="text-blue-400">log</span>(
-                    <span className="text-blue-400">student</span>.
-                    <span className="text-emerald-400">name</span> +{' '}
-                    <span className="text-emerald-400">&apos;{t.terminalOutput}&apos;</span>);
-                  </code>
-                </pre>
+              <div
+                className={`p-3.5 sm:p-4 font-mono text-[11px] sm:text-xs text-gray-300 leading-relaxed overflow-x-auto ${
+                  showOutput ? 'pb-4' : 'pb-16 sm:pb-20 md:pb-24 lg:pb-20'
+                }`}
+              >
+                <div className="flex min-w-max">
+                  {/* Line Numbers Gutter */}
+                  <div
+                    aria-hidden="true"
+                    className="select-none text-slate-600 text-right pr-3 border-r border-slate-800/80 mr-3 flex flex-col"
+                  >
+                    {codeLines.map((_, idx) => (
+                      <span key={idx}>{idx + 1}</span>
+                    ))}
+                  </div>
+                  {/* Syntax-highlighted Code */}
+                  <div className="flex flex-col">
+                    {codeLines.map((line, idx) => (
+                      <div key={idx}>{line}</div>
+                    ))}
+                  </div>
+                </div>
               </div>
+
+              {/* Interactive Run Output Console */}
+              {showOutput && (
+                <div
+                  key={runCount}
+                  className="border-t border-slate-800 bg-slate-900/95 px-4 pt-3 pb-16 sm:pb-20 md:pb-24 lg:pb-20 font-mono text-xs animate-modal-panel"
+                >
+                  <div className="text-slate-400 flex items-center gap-1.5">
+                    <span className="text-emerald-400">$</span>
+                    <span>node riffa_profile.js</span>
+                  </div>
+                  <div className="text-emerald-300 mt-1.5 break-words">
+                    {PROFILE.name}
+                    {t.terminalOutput}
+                  </div>
+                  <div className="text-cyan-400/90 mt-1 text-[11px]">
+                    ✓ {t.terminal.exitOk}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Floating Profile Image */}
