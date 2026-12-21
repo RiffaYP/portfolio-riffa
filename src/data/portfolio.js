@@ -215,6 +215,17 @@ export const SKILL_TOOLS = [
   'OJS',
 ];
 
+export const PROJECT_BANNER_THEMES = {
+  emerald:
+    'bg-gradient-to-br from-emerald-50 via-teal-50/70 to-white dark:from-emerald-950/50 dark:via-slate-900/80 dark:to-slate-900/60 border-emerald-200/70 dark:border-emerald-500/20',
+  cyan:
+    'bg-gradient-to-br from-cyan-50 via-sky-50/70 to-white dark:from-cyan-950/50 dark:via-slate-900/80 dark:to-slate-900/60 border-cyan-200/70 dark:border-cyan-500/20',
+  indigo:
+    'bg-gradient-to-br from-indigo-50 via-violet-50/70 to-white dark:from-indigo-950/50 dark:via-slate-900/80 dark:to-slate-900/60 border-indigo-200/70 dark:border-indigo-500/20',
+  blue:
+    'bg-gradient-to-br from-blue-50 via-sky-50/70 to-white dark:from-blue-950/50 dark:via-slate-900/80 dark:to-slate-900/60 border-blue-200/70 dark:border-blue-500/20',
+};
+
 export const PROJECT_CATEGORIES = [
   { key: 'all', label: { id: 'Semua', en: 'All' } },
   { key: 'Web', label: { id: 'Web', en: 'Web' } },
@@ -227,6 +238,8 @@ export const PROJECTS = [
     id: 1,
     title: 'Vector Siege',
     category: 'Game',
+    theme: 'emerald',
+    featured: true,
     desc: {
       id: 'Game tower defense 3D sci-fi berbasis C++17 dan raylib dengan render primitif prosedural murni tanpa aset eksternal, sintesis audio PCM real-time, dan 50 wave musuh.',
       en: 'A sci-fi 3D tower defense game built with C++17 and raylib featuring purely procedural primitive rendering with zero external assets, real-time PCM audio synthesis, and 50 enemy waves.',
@@ -262,6 +275,8 @@ export const PROJECTS = [
     id: 2,
     title: 'Cyber Runner',
     category: 'Game',
+    theme: 'cyan',
+    featured: true,
     desc: {
       id: 'Game ritme 3D bergaya Guitar Hero berbasis Three.js dan Vite dengan sinkronisasi audio-clock, deteksi beat drum otomatis, dan efek visual bloom neon.',
       en: 'A Guitar Hero-inspired 3D rhythm game built with Three.js and Vite featuring audio-clock synchronization, automatic drum beat detection, and neon bloom visuals.',
@@ -298,6 +313,7 @@ export const PROJECTS = [
     id: 3,
     title: 'Stickman Fighting HTML',
     category: 'Game',
+    theme: 'indigo',
     desc: {
       id: 'Game tarung 2D browser (Neon Fighter) berbasis HTML5 Canvas dan JavaScript murni dengan 6 karakter petarung, sistem guard crush, combo air juggle, dan dual gamepad support.',
       en: 'A browser-based 2D fighting game (Neon Fighter) built with vanilla HTML5 Canvas and JavaScript featuring 6 fighters, guard crush, air juggles, and dual gamepad support.',
@@ -334,6 +350,7 @@ export const PROJECTS = [
     id: 4,
     title: 'Gym Membership Management',
     category: 'Web',
+    theme: 'emerald',
     desc: {
       id: 'Aplikasi web berbasis Laravel 12 dan Tailwind CSS untuk mengelola data member, paket keanggotaan, transaksi pembayaran, dan dashboard analitik gym.',
       en: 'A web application built with Laravel 12 and Tailwind CSS to manage gym members, membership packages, payment transactions, and analytics dashboards.',
@@ -370,6 +387,7 @@ export const PROJECTS = [
     id: 5,
     title: 'Dungeons & Dragons Project',
     category: 'Game',
+    theme: 'cyan',
     desc: {
       id: 'Prototipe RPG konsol fantasi bergaya D&D berbasis C# dan .NET 8 yang dikembangkan bersama 3 kontributor (kode tugas OOP Java sebelumnya diarsipkan di branch archive).',
       en: 'A C# and .NET 8 console prototype for a D&D-inspired fantasy RPG built with 3 contributors (previous Java OOP coursework is archived on the archive branch).',
@@ -405,6 +423,7 @@ export const PROJECTS = [
     id: 6,
     title: 'DIVA AC Company Profile Website',
     category: 'Web',
+    theme: 'blue',
     desc: {
       id: 'Proyek kelompok mata kuliah Sistem Operasi berupa instalasi dan konfigurasi website company profile berbasis WordPress untuk usaha DIVA AC menggunakan Ubuntu.',
       en: 'An Operating Systems course team project involving the installation and configuration of a WordPress company profile website for DIVA AC on Ubuntu Linux.',
@@ -438,6 +457,7 @@ export const PROJECTS = [
     id: 7,
     title: 'JIPI OJS Platform',
     category: 'Tools',
+    theme: 'indigo',
     desc: {
       id: 'Proyek kelompok mata kuliah Sistem Operasi berupa instalasi dan konfigurasi Open Journal Systems (OJS) menggunakan Ubuntu untuk platform jurnal JIPI.',
       en: 'An Operating Systems course team project involving the installation and configuration of Open Journal Systems (OJS) on Ubuntu Linux for the JIPI journal platform.',

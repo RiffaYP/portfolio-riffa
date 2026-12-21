@@ -17,6 +17,19 @@ export const TRANSLATIONS = {
       github: 'GitHub',
       terminalComment: '// Siap berkolaborasi dan belajar!',
       terminalOutput: ' siap berkarya!',
+      stats: {
+        projectsLabel: 'Proyek',
+        languagesLabel: 'Bahasa',
+        campusValue: "UNILA '24",
+        campusLabel: 'Informatika',
+      },
+      terminal: {
+        run: 'Jalankan',
+        copied: 'Tersalin',
+        copyAria: 'Salin kode profil',
+        runAria: 'Jalankan riffa_profile.js',
+        exitOk: 'Selesai (exit 0)',
+      },
     },
     about: {
       title: 'Tentang Saya',
@@ -49,6 +62,8 @@ export const TRANSLATIONS = {
       subtitle:
         'Koleksi proyek perangkat lunak yang saya bangun secara mandiri maupun terstruktur untuk mengeksplorasi ilmu komputer praktis.',
       details: 'Detail',
+      featured: 'Unggulan',
+      clickHint: 'Lihat detail',
       liveLabel: 'Demo Langsung',
       openWebsite: 'Buka Website',
       viewRepo: 'Lihat Repositori',
@@ -136,6 +151,19 @@ export const TRANSLATIONS = {
       github: 'GitHub',
       terminalComment: '// Ready to collaborate and learn!',
       terminalOutput: ' ready to build!',
+      stats: {
+        projectsLabel: 'Projects',
+        languagesLabel: 'Languages',
+        campusValue: "UNILA '24",
+        campusLabel: 'Informatics',
+      },
+      terminal: {
+        run: 'Run',
+        copied: 'Copied',
+        copyAria: 'Copy profile code',
+        runAria: 'Run riffa_profile.js',
+        exitOk: 'Done (exit 0)',
+      },
     },
     about: {
       title: 'About Me',
@@ -168,6 +196,8 @@ export const TRANSLATIONS = {
       subtitle:
         'A collection of software projects I built independently and in teams to explore practical computer science.',
       details: 'Details',
+      featured: 'Featured',
+      clickHint: 'View details',
       liveLabel: 'Live Demo',
       openWebsite: 'Open Website',
       viewRepo: 'View Repository',
