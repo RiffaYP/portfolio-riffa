@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { X, ExternalLink, Video, CheckCircle2, Sparkles, Layers } from 'lucide-react';
 import ProjectIllustration from './ProjectIllustration';
 import { useLanguage } from '../hooks/useLanguage';
@@ -18,12 +18,15 @@ export default function ProjectModal({ project, onClose }) {
   const { lang } = useLanguage();
   const projectsT = TRANSLATIONS[lang].projects;
   const t = projectsT.modal;
+  const closeButtonRef = useRef(null);
 
   useEffect(() => {
     if (!project) return undefined;
 
     const previousOverflow = document.body.style.overflow;
+    const previousActiveElement = document.activeElement;
     document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
 
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
@@ -33,6 +36,9 @@ export default function ProjectModal({ project, onClose }) {
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
+      if (previousActiveElement instanceof HTMLElement) {
+        previousActiveElement.focus();
+      }
     };
   }, [project, onClose]);
 
@@ -89,6 +95,7 @@ export default function ProjectModal({ project, onClose }) {
             )}
           </div>
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={onClose}
             aria-label={t.closeAria}

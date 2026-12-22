@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+﻿import { useCallback, useState } from 'react';
 import { ExternalLink, Dumbbell, Joystick, Wind, BookOpen, Users, Video, Gamepad2, Swords, Crosshair, Eye, Sparkles } from 'lucide-react';
 import { PROJECT_CATEGORIES, PROJECTS } from '../data/portfolio';
 import { TRANSLATIONS } from '../data/translations';
@@ -30,6 +30,7 @@ export default function Projects() {
   const t = TRANSLATIONS[lang].projects;
   const [filter, setFilter] = useState('all');
   const [selectedProjectId, setSelectedProjectId] = useState(null);
+  const handleCloseModal = useCallback(() => setSelectedProjectId(null), []);
 
   const visibleProjects = filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
   const selectedProject = selectedProjectId
@@ -69,6 +70,7 @@ export default function Projects() {
                 <button
                   key={cat.key}
                   type="button"
+                  aria-pressed={isSelected}
                   onClick={() => setFilter(cat.key)}
                   className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-500 ${
                     isSelected
@@ -250,7 +252,7 @@ export default function Projects() {
 
       <ProjectModal
         project={selectedProject}
-        onClose={() => setSelectedProjectId(null)}
+        onClose={handleCloseModal}
       />
     </section>
   );
