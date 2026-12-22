@@ -61,41 +61,45 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="py-20 bg-gray-50 dark:bg-dark-bg text-gray-900 dark:text-gray-100 transition-colors"
+      className="py-20 bg-zinc-50 dark:bg-dark-bg text-zinc-900 dark:text-zinc-100 border-t border-zinc-200/70 dark:border-zinc-800/70 transition-colors"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
         <Reveal>
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold font-heading tracking-tight text-gray-900 dark:text-white">
+          <div className="max-w-3xl mb-10 sm:mb-12">
+            <p className="font-mono text-xs font-medium uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-3">
+              {t.eyebrow}
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold font-heading tracking-tight text-zinc-900 dark:text-zinc-50">
               {t.title}
             </h2>
-            <div className="mt-2 h-1.5 w-16 bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full mx-auto" />
-            <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
+            <p className="mt-3 text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
               {t.subtitle}
             </p>
           </div>
         </Reveal>
 
         <Reveal delay={100}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
 
             {/* Contact Information Cards (Left) */}
-            <div className="lg:col-span-5 space-y-4">
-              <h3 className="text-2xl font-bold font-heading text-gray-900 dark:text-white mb-6">
+            <div className="lg:col-span-5 space-y-3">
+              <h3 className="text-lg font-bold font-heading text-zinc-900 dark:text-zinc-100 mb-4">
                 {t.infoTitle}
               </h3>
 
               {/* Email Card */}
-              <div className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-dark-card border border-gray-200 dark:border-gray-800 shadow-lg flex items-center justify-between gap-3 group">
+              <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-dark-card border border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-3 group">
                 <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
-                  <div className="p-3 sm:p-3.5 bg-emerald-50 dark:bg-emerald-500/10 rounded-2xl text-emerald-600 dark:text-emerald-400 flex-shrink-0">
-                    <Mail className="w-6 h-6" />
+                  <div className="p-2.5 sm:p-3 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl text-zinc-700 dark:text-zinc-300 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors flex-shrink-0">
+                    <Mail className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">{t.emailTitle}</h4>
-                    <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 select-all break-all sm:break-normal">
+                    <h4 className="font-mono text-[11px] font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
+                      {t.emailTitle}
+                    </h4>
+                    <p className="text-sm font-semibold text-zinc-800 dark:text-zinc-200 select-all break-all sm:break-normal">
                       {PROFILE.email}
                     </p>
                   </div>
@@ -103,14 +107,14 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="p-2.5 flex-shrink-0 rounded-xl bg-emerald-50 dark:bg-slate-950/75 border border-emerald-200 dark:border-emerald-500/20 hover:border-emerald-400 dark:hover:border-emerald-500/50 backdrop-blur-md text-emerald-600 dark:text-emerald-400 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-500/5 transition-all duration-300 cursor-pointer flex items-center justify-center"
+                  className="p-2.5 flex-shrink-0 rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-emerald-500/50 text-zinc-600 dark:text-zinc-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors cursor-pointer flex items-center justify-center"
                   title={t.copyTitle}
                   aria-label={t.copyAria}
                 >
                   {copied ? (
-                    <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400 animate-pulse" />
+                    <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                   ) : (
-                    <Copy className="w-4 h-4 text-emerald-600 dark:text-cyan-400" />
+                    <Copy className="w-4 h-4" />
                   )}
                 </button>
               </div>
@@ -120,16 +124,18 @@ export default function Contact() {
                 href={PROFILE.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-dark-card border border-gray-200 dark:border-gray-800 shadow-lg flex items-center gap-3 sm:gap-4 hover:border-emerald-500/40 dark:hover:border-cyan-500/40 transition-colors group"
+                className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-dark-card border border-zinc-200 dark:border-zinc-800 hover:border-emerald-500/40 flex items-center gap-3 sm:gap-4 transition-colors group"
               >
-                <div className="p-3 sm:p-3.5 bg-gray-900 dark:bg-dark-card rounded-2xl text-white flex items-center justify-center flex-shrink-0">
-                  <svg viewBox="0 0 24 24" className="w-6 h-6 fill-current" aria-hidden="true">
+                <div className="p-2.5 sm:p-3 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl text-zinc-700 dark:text-zinc-300 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors flex items-center justify-center flex-shrink-0">
+                  <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current" aria-hidden="true">
                     <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.137 20.162 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
                   </svg>
                 </div>
                 <div className="min-w-0">
-                  <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">{t.githubTitle}</h4>
-                  <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 group-hover:text-emerald-500 dark:group-hover:text-cyan-400 transition-colors break-words">
+                  <h4 className="font-mono text-[11px] font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
+                    {t.githubTitle}
+                  </h4>
+                  <p className="text-sm font-semibold text-zinc-800 dark:text-zinc-200 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors break-words">
                     {PROFILE.githubLabel}
                   </p>
                 </div>
@@ -140,16 +146,18 @@ export default function Contact() {
                 href={PROFILE.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-dark-card border border-gray-200 dark:border-gray-800 shadow-lg flex items-center gap-3 sm:gap-4 hover:border-sky-500/40 dark:hover:border-sky-400/40 transition-colors group"
+                className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-dark-card border border-zinc-200 dark:border-zinc-800 hover:border-emerald-500/40 flex items-center gap-3 sm:gap-4 transition-colors group"
               >
-                <div className="p-3 sm:p-3.5 bg-sky-600/10 dark:bg-sky-500/15 rounded-2xl text-sky-600 dark:text-sky-400 flex items-center justify-center flex-shrink-0">
-                  <svg viewBox="0 0 24 24" className="w-6 h-6 fill-current" aria-hidden="true">
+                <div className="p-2.5 sm:p-3 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl text-zinc-700 dark:text-zinc-300 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors flex items-center justify-center flex-shrink-0">
+                  <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current" aria-hidden="true">
                     <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
                   </svg>
                 </div>
                 <div className="min-w-0">
-                  <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">{t.linkedinTitle}</h4>
-                  <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors break-words">
+                  <h4 className="font-mono text-[11px] font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
+                    {t.linkedinTitle}
+                  </h4>
+                  <p className="text-sm font-semibold text-zinc-800 dark:text-zinc-200 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors break-words">
                     {PROFILE.linkedinLabel}
                   </p>
                 </div>
@@ -160,55 +168,58 @@ export default function Contact() {
                 href={PROFILE.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-dark-card border border-gray-200 dark:border-gray-800 shadow-lg flex items-center gap-3 sm:gap-4 hover:border-pink-500/40 dark:hover:border-pink-400/40 transition-colors group"
+                className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-dark-card border border-zinc-200 dark:border-zinc-800 hover:border-emerald-500/40 flex items-center gap-3 sm:gap-4 transition-colors group"
               >
-                <div className="p-3 sm:p-3.5 bg-pink-500/10 dark:bg-pink-500/15 rounded-2xl text-pink-600 dark:text-pink-400 flex items-center justify-center flex-shrink-0">
-                  <svg viewBox="0 0 24 24" className="w-6 h-6 fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <div className="p-2.5 sm:p-3 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl text-zinc-700 dark:text-zinc-300 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors flex items-center justify-center flex-shrink-0">
+                  <svg viewBox="0 0 24 24" className="w-5 h-5 fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
                     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                     <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
                   </svg>
                 </div>
                 <div className="min-w-0">
-                  <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">{t.instagramTitle}</h4>
-                  <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 group-hover:text-pink-600 dark:group-hover:text-pink-400 transition-colors break-words">
+                  <h4 className="font-mono text-[11px] font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
+                    {t.instagramTitle}
+                  </h4>
+                  <p className="text-sm font-semibold text-zinc-800 dark:text-zinc-200 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors break-words">
                     {PROFILE.instagramLabel}
                   </p>
                 </div>
               </a>
 
               {/* Location Card */}
-              <div className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-dark-card border border-gray-200 dark:border-gray-800 shadow-lg flex items-center gap-3 sm:gap-4">
-                <div className="p-3 sm:p-3.5 bg-cyan-50 dark:bg-cyan-500/10 rounded-2xl text-cyan-600 dark:text-cyan-400 flex-shrink-0">
-                  <MapPin className="w-6 h-6" />
+              <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-dark-card border border-zinc-200 dark:border-zinc-800 flex items-center gap-3 sm:gap-4">
+                <div className="p-2.5 sm:p-3 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl text-zinc-700 dark:text-zinc-300 flex-shrink-0">
+                  <MapPin className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">{t.locationTitle}</h4>
-                  <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 break-words">
+                  <h4 className="font-mono text-[11px] font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
+                    {t.locationTitle}
+                  </h4>
+                  <p className="text-sm font-semibold text-zinc-800 dark:text-zinc-200 break-words">
                     {PROFILE.location}
                   </p>
                 </div>
               </div>
 
-              {/* Map Placeholder Design */}
-              <div className="p-4 rounded-2xl bg-gradient-to-tr from-emerald-500/5 to-cyan-500/5 border border-gray-200 dark:border-gray-800 text-center text-xs text-gray-500">
-                📍 {PROFILE.location}. <br />
-                {PROFILE.campusAddress}
+              {/* Campus Address Note */}
+              <div className="p-4 rounded-xl bg-zinc-100/70 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                {PROFILE.location} — {PROFILE.campusAddress}
               </div>
 
             </div>
 
             {/* Form (Right) */}
             <div className="lg:col-span-7">
-              <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-dark-card border border-gray-200 dark:border-gray-800 shadow-xl relative">
-                <h3 className="text-2xl font-bold font-heading text-gray-900 dark:text-white mb-6">
+              <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-dark-card border border-zinc-200 dark:border-zinc-800">
+                <h3 className="text-xl font-bold font-heading text-zinc-900 dark:text-zinc-50 mb-6">
                   {t.formTitle}
                 </h3>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label htmlFor="name" className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                      <label htmlFor="name" className="font-mono text-[11px] font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
                         {t.nameLabel}
                       </label>
                       <input
@@ -216,13 +227,13 @@ export default function Contact() {
                         id="name"
                         value={formData.name}
                         onChange={handleInputChange}
-                        className="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-slate-950/60 border border-gray-300 dark:border-slate-800/80 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-400 text-sm focus:outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-500/25 focus:shadow-[0_0_15px_rgba(2,132,199,0.15)] transition-all duration-300"
+                        className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-300 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 text-sm focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-colors"
                         placeholder={t.namePlaceholder}
                         required
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label htmlFor="email" className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                      <label htmlFor="email" className="font-mono text-[11px] font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
                         {t.emailLabel}
                       </label>
                       <input
@@ -230,7 +241,7 @@ export default function Contact() {
                         id="email"
                         value={formData.email}
                         onChange={handleInputChange}
-                        className="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-slate-950/60 border border-gray-300 dark:border-slate-800/80 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-400 text-sm focus:outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-500/25 focus:shadow-[0_0_15px_rgba(2,132,199,0.15)] transition-all duration-300"
+                        className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-300 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 text-sm focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-colors"
                         placeholder={t.emailPlaceholder}
                         required
                       />
@@ -238,7 +249,7 @@ export default function Contact() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="subject" className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                    <label htmlFor="subject" className="font-mono text-[11px] font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
                       {t.subjectLabel}
                     </label>
                     <input
@@ -246,21 +257,21 @@ export default function Contact() {
                       id="subject"
                       value={formData.subject}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-slate-950/60 border border-gray-300 dark:border-slate-800/80 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-400 text-sm focus:outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-500/25 focus:shadow-[0_0_15px_rgba(2,132,199,0.15)] transition-all duration-300"
+                      className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-300 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 text-sm focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-colors"
                       placeholder={t.subjectPlaceholder}
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="message" className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                    <label htmlFor="message" className="font-mono text-[11px] font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
                       {t.messageLabel}
                     </label>
                     <textarea
                       id="message"
-                      rows="4"
+                      rows="5"
                       value={formData.message}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-slate-950/60 border border-gray-300 dark:border-slate-800/80 text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-400 text-sm focus:outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-500/25 focus:shadow-[0_0_15px_rgba(2,132,199,0.15)] transition-all duration-300 resize-none"
+                      className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-300 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 text-sm focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-colors resize-none"
                       placeholder={t.messagePlaceholder}
                       required
                     />
@@ -268,19 +279,19 @@ export default function Contact() {
 
                   {/* Status Messages */}
                   {status === 'success' && (
-                    <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs sm:text-sm font-semibold">
+                    <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 text-xs sm:text-sm font-medium">
                       {t.successMessage}
                     </div>
                   )}
                   {status === 'error' && (
-                    <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-xs sm:text-sm font-semibold">
+                    <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/25 text-red-700 dark:text-red-400 text-xs sm:text-sm font-medium">
                       {t.errorMessage}
                     </div>
                   )}
 
                   <button
                     type="submit"
-                    className="w-full px-6 py-3 rounded-xl font-semibold bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white shadow-md shadow-emerald-500/15 hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full px-6 py-3 rounded-xl font-semibold bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-zinc-950 transition-colors flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Send className="w-4 h-4" />
                     {t.submitButton}
