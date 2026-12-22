@@ -1,10 +1,9 @@
+const SVG_CLASS =
+  'w-full h-32 text-zinc-500/75 dark:text-zinc-400/60 group-hover:text-emerald-600/85 dark:group-hover:text-emerald-400/85 fill-current transition-all duration-300 group-hover:scale-[1.03]';
+
 const ILLUSTRATIONS = {
   1: (
-    <svg
-      viewBox="0 0 100 60"
-      className="w-full h-32 text-emerald-600/55 dark:text-emerald-400/60 group-hover:text-emerald-600/80 dark:group-hover:text-emerald-300/85 fill-current transition-all duration-500 group-hover:scale-105"
-      aria-hidden="true"
-    >
+    <svg viewBox="0 0 100 60" className={SVG_CLASS} aria-hidden="true">
       <circle cx="50" cy="30" r="22" stroke="currentColor" strokeWidth="0.9" strokeDasharray="2,2" fill="none" />
       <path d="M 10 15 Q 40 15 45 30 T 90 45" stroke="currentColor" strokeWidth="2" fill="none" opacity="0.5" />
       <rect x="44" y="24" width="12" height="12" rx="2" stroke="currentColor" strokeWidth="1.2" fill="none" />
@@ -18,11 +17,7 @@ const ILLUSTRATIONS = {
     </svg>
   ),
   2: (
-    <svg
-      viewBox="0 0 100 60"
-      className="w-full h-32 text-cyan-600/55 dark:text-cyan-400/60 group-hover:text-cyan-600/80 dark:group-hover:text-cyan-300/85 fill-current transition-all duration-500 group-hover:scale-105"
-      aria-hidden="true"
-    >
+    <svg viewBox="0 0 100 60" className={SVG_CLASS} aria-hidden="true">
       <polygon points="36,12 64,12 86,52 14,52" stroke="currentColor" strokeWidth="1.2" fill="none" />
       <line x1="43" y1="12" x2="32" y2="52" stroke="currentColor" strokeWidth="0.9" strokeDasharray="2,2" />
       <line x1="50" y1="12" x2="50" y2="52" stroke="currentColor" strokeWidth="1" />
@@ -35,11 +30,7 @@ const ILLUSTRATIONS = {
     </svg>
   ),
   3: (
-    <svg
-      viewBox="0 0 100 60"
-      className="w-full h-32 text-indigo-600/55 dark:text-indigo-400/60 group-hover:text-indigo-600/80 dark:group-hover:text-indigo-300/85 fill-current transition-all duration-500 group-hover:scale-105"
-      aria-hidden="true"
-    >
+    <svg viewBox="0 0 100 60" className={SVG_CLASS} aria-hidden="true">
       <rect x="15" y="8" width="30" height="4" rx="1" stroke="currentColor" strokeWidth="0.9" fill="none" />
       <rect x="17" y="9.5" width="20" height="1.5" fill="currentColor" />
       <rect x="55" y="8" width="30" height="4" rx="1" stroke="currentColor" strokeWidth="0.9" fill="none" />
@@ -62,11 +53,7 @@ const ILLUSTRATIONS = {
     </svg>
   ),
   4: (
-    <svg
-      viewBox="0 0 100 60"
-      className="w-full h-32 text-emerald-600/55 dark:text-emerald-400/60 group-hover:text-emerald-600/80 dark:group-hover:text-emerald-300/85 fill-current transition-all duration-500 group-hover:scale-105"
-      aria-hidden="true"
-    >
+    <svg viewBox="0 0 100 60" className={SVG_CLASS} aria-hidden="true">
       <rect x="10" y="10" width="80" height="40" rx="4" stroke="currentColor" strokeWidth="1.2" fill="none" />
       <line x1="10" y1="20" x2="90" y2="20" stroke="currentColor" strokeWidth="1" />
       <circle cx="20" cy="15" r="2" />
@@ -81,11 +68,7 @@ const ILLUSTRATIONS = {
     </svg>
   ),
   5: (
-    <svg
-      viewBox="0 0 100 60"
-      className="w-full h-32 text-cyan-600/55 dark:text-cyan-400/60 group-hover:text-cyan-600/80 dark:group-hover:text-cyan-300/85 fill-current transition-all duration-500 group-hover:scale-105"
-      aria-hidden="true"
-    >
+    <svg viewBox="0 0 100 60" className={SVG_CLASS} aria-hidden="true">
       <polygon points="50,10 75,22 75,48 50,56 25,48 25,22" stroke="currentColor" strokeWidth="1.5" fill="none" />
       <line x1="50" y1="10" x2="50" y2="30" stroke="currentColor" strokeWidth="1" />
       <line x1="25" y1="22" x2="50" y2="30" stroke="currentColor" strokeWidth="1" />
@@ -98,11 +81,7 @@ const ILLUSTRATIONS = {
     </svg>
   ),
   6: (
-    <svg
-      viewBox="0 0 100 60"
-      className="w-full h-32 text-blue-600/55 dark:text-blue-400/60 group-hover:text-blue-600/80 dark:group-hover:text-blue-300/85 fill-current transition-all duration-500 group-hover:scale-105"
-      aria-hidden="true"
-    >
+    <svg viewBox="0 0 100 60" className={SVG_CLASS} aria-hidden="true">
       <rect x="10" y="8" width="80" height="44" rx="4" stroke="currentColor" strokeWidth="1.2" fill="none" />
       <line x1="10" y1="18" x2="90" y2="18" stroke="currentColor" strokeWidth="1.2" />
       <circle cx="16" cy="13" r="1.5" />
@@ -123,11 +102,7 @@ const ILLUSTRATIONS = {
     </svg>
   ),
   7: (
-    <svg
-      viewBox="0 0 100 60"
-      className="w-full h-32 text-indigo-600/55 dark:text-indigo-400/60 group-hover:text-indigo-600/80 dark:group-hover:text-indigo-300/85 fill-current transition-all duration-500 group-hover:scale-105"
-      aria-hidden="true"
-    >
+    <svg viewBox="0 0 100 60" className={SVG_CLASS} aria-hidden="true">
       <rect x="10" y="8" width="80" height="44" rx="4" stroke="currentColor" strokeWidth="1.2" fill="none" />
       <line x1="10" y1="18" x2="90" y2="18" stroke="currentColor" strokeWidth="1.2" />
       <circle cx="16" cy="13" r="1.5" />
@@ -149,11 +124,7 @@ const ILLUSTRATIONS = {
 };
 
 const FALLBACK_ILLUSTRATION = (
-  <svg
-    viewBox="0 0 100 60"
-    className="w-full h-32 text-emerald-600/55 dark:text-cyan-400/60 group-hover:text-emerald-600/80 dark:group-hover:text-cyan-300/85 fill-current transition-all duration-500 group-hover:scale-105"
-    aria-hidden="true"
-  >
+  <svg viewBox="0 0 100 60" className={SVG_CLASS} aria-hidden="true">
     <rect x="14" y="10" width="72" height="40" rx="4" stroke="currentColor" strokeWidth="1.2" fill="none" />
     <line x1="14" y1="20" x2="86" y2="20" stroke="currentColor" strokeWidth="1" />
     <circle cx="21" cy="15" r="1.5" />

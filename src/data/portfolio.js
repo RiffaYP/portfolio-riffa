@@ -63,10 +63,6 @@ export const SKILL_CATEGORIES = [
   {
     title: { id: 'Bahasa Pemrograman', en: 'Programming Languages' },
     iconKey: 'code',
-    colorClass: 'border-emerald-500/20 dark:border-emerald-500/10 hover:border-emerald-500/40',
-    iconBgClass: 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
-    itemBorderClass: 'border-emerald-500/20 hover:border-emerald-500/50 hover:shadow-emerald-500/5',
-    chevronColorClass: 'text-emerald-500 dark:text-emerald-400',
     skills: [
       {
         name: 'C++ (C++17)',
@@ -108,10 +104,6 @@ export const SKILL_CATEGORIES = [
   {
     title: { id: 'Framework & Library', en: 'Frameworks & Libraries' },
     iconKey: 'wrench',
-    colorClass: 'border-cyan-500/20 dark:border-cyan-500/10 hover:border-cyan-500/40',
-    iconBgClass: 'bg-cyan-50 dark:bg-cyan-500/10 text-cyan-600 dark:text-cyan-400',
-    itemBorderClass: 'border-cyan-500/20 hover:border-cyan-500/50 hover:shadow-cyan-500/5',
-    chevronColorClass: 'text-cyan-500 dark:text-cyan-400',
     skills: [
       {
         name: 'React & Vite',
@@ -160,10 +152,6 @@ export const SKILL_CATEGORIES = [
   {
     title: { id: 'Kompetensi Mata Kuliah', en: 'Coursework Competencies' },
     iconKey: 'book',
-    colorClass: 'border-emerald-500/20 dark:border-emerald-500/10 hover:border-emerald-500/40',
-    iconBgClass: 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
-    itemBorderClass: 'border-emerald-500/20 hover:border-emerald-500/50 hover:shadow-emerald-500/5',
-    chevronColorClass: 'text-emerald-500 dark:text-emerald-400',
     skills: [
       {
         name: 'Algoritma & Pemrograman',
@@ -215,17 +203,6 @@ export const SKILL_TOOLS = [
   'OJS',
 ];
 
-export const PROJECT_BANNER_THEMES = {
-  emerald:
-    'bg-gradient-to-br from-emerald-50 via-teal-50/70 to-white dark:from-emerald-950/50 dark:via-slate-900/80 dark:to-slate-900/60 border-emerald-200/70 dark:border-emerald-500/20',
-  cyan:
-    'bg-gradient-to-br from-cyan-50 via-sky-50/70 to-white dark:from-cyan-950/50 dark:via-slate-900/80 dark:to-slate-900/60 border-cyan-200/70 dark:border-cyan-500/20',
-  indigo:
-    'bg-gradient-to-br from-indigo-50 via-violet-50/70 to-white dark:from-indigo-950/50 dark:via-slate-900/80 dark:to-slate-900/60 border-indigo-200/70 dark:border-indigo-500/20',
-  blue:
-    'bg-gradient-to-br from-blue-50 via-sky-50/70 to-white dark:from-blue-950/50 dark:via-slate-900/80 dark:to-slate-900/60 border-blue-200/70 dark:border-blue-500/20',
-};
-
 export const PROJECT_CATEGORIES = [
   { key: 'all', label: { id: 'Semua', en: 'All' } },
   { key: 'Web', label: { id: 'Web', en: 'Web' } },
@@ -238,7 +215,6 @@ export const PROJECTS = [
     id: 1,
     title: 'Vector Siege',
     category: 'Game',
-    theme: 'emerald',
     featured: true,
     desc: {
       id: 'Game tower defense 3D sci-fi berbasis C++17 dan raylib dengan render primitif prosedural murni tanpa aset eksternal, sintesis audio PCM real-time, dan 50 wave musuh.',
@@ -269,13 +245,11 @@ export const PROJECTS = [
     tech: ['C++17', 'raylib', 'Procedural 3D', 'Audio Synthesis'],
     repo: 'https://github.com/RiffaYP/Vector-Siege',
     iconKey: 'crosshair',
-    glowClass: 'glow-card-emerald',
   },
   {
     id: 2,
     title: 'Cyber Runner',
     category: 'Game',
-    theme: 'cyan',
     featured: true,
     desc: {
       id: 'Game ritme 3D bergaya Guitar Hero berbasis Three.js dan Vite dengan sinkronisasi audio-clock, deteksi beat drum otomatis, dan efek visual bloom neon.',
@@ -307,13 +281,11 @@ export const PROJECTS = [
     repo: 'https://github.com/RiffaYP/cyber-runner',
     live: 'https://RiffaYP.github.io/cyber-runner/',
     iconKey: 'gamepad',
-    glowClass: 'glow-card-cyan',
   },
   {
     id: 3,
     title: 'Stickman Fighting HTML',
     category: 'Game',
-    theme: 'indigo',
     desc: {
       id: 'Game tarung 2D browser (Neon Fighter) berbasis HTML5 Canvas dan JavaScript murni dengan 6 karakter petarung, sistem guard crush, combo air juggle, dan dual gamepad support.',
       en: 'A browser-based 2D fighting game (Neon Fighter) built with vanilla HTML5 Canvas and JavaScript featuring 6 fighters, guard crush, air juggles, and dual gamepad support.',
@@ -344,13 +316,11 @@ export const PROJECTS = [
     repo: 'https://github.com/RiffaYP/Stickman-Fighting-HTML',
     live: 'https://RiffaYP.github.io/Stickman-Fighting-HTML/',
     iconKey: 'swords',
-    glowClass: 'glow-card-indigo',
   },
   {
     id: 4,
     title: 'Gym Membership Management',
     category: 'Web',
-    theme: 'emerald',
     desc: {
       id: 'Aplikasi web berbasis Laravel 12 dan Tailwind CSS untuk mengelola data member, paket keanggotaan, transaksi pembayaran, dan dashboard analitik gym.',
       en: 'A web application built with Laravel 12 and Tailwind CSS to manage gym members, membership packages, payment transactions, and analytics dashboards.',
@@ -381,13 +351,11 @@ export const PROJECTS = [
     repo: 'https://github.com/RiffaYP/project_gym-laravel',
     live: 'https://gym-app.freedev.app/',
     iconKey: 'dumbbell',
-    glowClass: 'glow-card-emerald',
   },
   {
     id: 5,
     title: 'Dungeons & Dragons Project',
     category: 'Game',
-    theme: 'cyan',
     desc: {
       id: 'Prototipe RPG konsol fantasi bergaya D&D berbasis C# dan .NET 8 yang dikembangkan bersama 3 kontributor (kode tugas OOP Java sebelumnya diarsipkan di branch archive).',
       en: 'A C# and .NET 8 console prototype for a D&D-inspired fantasy RPG built with 3 contributors (previous Java OOP coursework is archived on the archive branch).',
@@ -417,13 +385,11 @@ export const PROJECTS = [
     tech: ['C#', '.NET 8', 'xUnit', 'OOP'],
     repo: 'https://github.com/Ryper29/DND-Project',
     iconKey: 'joystick',
-    glowClass: 'glow-card-cyan',
   },
   {
     id: 6,
     title: 'DIVA AC Company Profile Website',
     category: 'Web',
-    theme: 'blue',
     desc: {
       id: 'Proyek kelompok mata kuliah Sistem Operasi berupa instalasi dan konfigurasi website company profile berbasis WordPress untuk usaha DIVA AC menggunakan Ubuntu.',
       en: 'An Operating Systems course team project involving the installation and configuration of a WordPress company profile website for DIVA AC on Ubuntu Linux.',
@@ -451,13 +417,11 @@ export const PROJECTS = [
     tech: ['Ubuntu', 'WordPress', 'Linux', 'CMS', 'Web Server'],
     label: { id: 'Proyek Kelompok', en: 'Team Project' },
     iconKey: 'wind',
-    glowClass: 'glow-card-blue',
   },
   {
     id: 7,
     title: 'JIPI OJS Platform',
     category: 'Tools',
-    theme: 'indigo',
     desc: {
       id: 'Proyek kelompok mata kuliah Sistem Operasi berupa instalasi dan konfigurasi Open Journal Systems (OJS) menggunakan Ubuntu untuk platform jurnal JIPI.',
       en: 'An Operating Systems course team project involving the installation and configuration of Open Journal Systems (OJS) on Ubuntu Linux for the JIPI journal platform.',
@@ -486,7 +450,6 @@ export const PROJECTS = [
     label: { id: 'Proyek Kelompok', en: 'Team Project' },
     video: 'https://youtu.be/a11Ttekbh2g',
     iconKey: 'book',
-    glowClass: 'glow-card-indigo',
   },
 ];
 
@@ -586,8 +549,6 @@ export const EDUCATIONS = [
     location: 'Bandar Lampung, Indonesia',
     iconKey: 'graduation',
     tag: { id: 'Pendidikan Tinggi', en: 'Higher Education' },
-    badgeClass: 'border-emerald-500/20 hover:border-emerald-500/50',
-    accentColorClass: 'text-emerald-500',
     coursesLabel: { id: 'Mata Kuliah / Fokus Utama', en: 'Core Coursework / Focus' },
     details: {
       id: [
@@ -629,8 +590,6 @@ export const EDUCATIONS = [
     location: 'Bandar Lampung, Indonesia',
     iconKey: 'school',
     tag: { id: 'Pendidikan Menengah', en: 'High School' },
-    badgeClass: 'border-cyan-500/20 hover:border-cyan-500/50',
-    accentColorClass: 'text-cyan-500',
     coursesLabel: { id: 'Mata Pelajaran / Kegiatan', en: 'Subjects / Activities' },
     details: {
       id: [
