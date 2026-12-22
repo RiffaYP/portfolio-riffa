@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Terminal, FileText, ArrowRight, Play, Copy, Check } from 'lucide-react';
 import { PROFILE, PROJECTS, SKILL_CATEGORIES } from '../data/portfolio';
 import { TRANSLATIONS } from '../data/translations';
@@ -35,6 +35,13 @@ export default function Hero() {
   const [copiedCode, setCopiedCode] = useState(false);
   const [showOutput, setShowOutput] = useState(false);
   const [runCount, setRunCount] = useState(0);
+  const copyTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const handleViewProjects = (e) => {
     e.preventDefault();
@@ -46,7 +53,8 @@ export default function Hero() {
       if (!navigator.clipboard?.writeText) return;
       await navigator.clipboard.writeText(buildProfileSnippet(t.terminalComment, t.terminalOutput));
       setCopiedCode(true);
-      setTimeout(() => setCopiedCode(false), 2000);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopiedCode(false), 2000);
     } catch {
       // Abaikan jika izin clipboard ditolak browser
     }
@@ -93,7 +101,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center pt-28 sm:pt-32 pb-20 overflow-hidden bg-slate-50 dark:bg-dark-bg text-slate-900 dark:text-slate-100 transition-colors"
+      className="relative min-h-svh flex items-center justify-center pt-28 sm:pt-32 pb-20 overflow-hidden bg-slate-50 dark:bg-dark-bg text-slate-900 dark:text-slate-100 transition-colors"
     >
       {/* Subtle Top Radial Spotlight */}
       <div
@@ -201,9 +209,9 @@ export default function Hero() {
               {stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="p-2.5 sm:p-3 rounded-xl bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-800 shadow-xs dark:shadow-none text-center lg:text-left"
+                  className="p-2 sm:p-3 rounded-xl bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-800 shadow-xs dark:shadow-none text-center lg:text-left"
                 >
-                  <div className="font-heading font-extrabold text-base sm:text-xl text-blue-600 dark:text-blue-400 leading-tight">
+                  <div className="font-heading font-extrabold text-sm sm:text-xl whitespace-nowrap text-blue-600 dark:text-blue-400 leading-tight">
                     {stat.value}
                   </div>
                   <div className="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5 truncate">
@@ -233,6 +241,7 @@ export default function Hero() {
                     type="button"
                     onClick={handleRunCode}
                     aria-label={t.terminal.runAria}
+                    aria-pressed={showOutput}
                     className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer ${
                       showOutput
                         ? 'bg-blue-500/20 text-blue-300 border border-blue-500/40'
@@ -261,7 +270,7 @@ export default function Hero() {
               {/* Code Editor Body */}
               <div
                 className={`p-3.5 sm:p-4 font-mono text-[11px] sm:text-xs text-slate-300 leading-relaxed overflow-x-auto ${
-                  showOutput ? 'pb-4' : 'pb-16 sm:pb-20 md:pb-24 lg:pb-20'
+                  showOutput ? 'pb-4' : 'pb-16 sm:pb-20 md:pb-24 lg:pb-28'
                 }`}
               >
                 <div className="flex min-w-max">
@@ -287,7 +296,7 @@ export default function Hero() {
               {showOutput && (
                 <div
                   key={runCount}
-                  className="border-t border-slate-800 bg-[#0c1324] px-4 pt-3 pb-16 sm:pb-20 md:pb-24 lg:pb-20 font-mono text-xs animate-modal-panel"
+                  className="border-t border-slate-800 bg-[#0c1324] px-4 pt-3 pb-16 sm:pb-20 md:pb-24 lg:pb-28 font-mono text-xs animate-modal-panel"
                 >
                   <div className="text-slate-400 flex items-center gap-1.5">
                     <span className="text-blue-400">$</span>
