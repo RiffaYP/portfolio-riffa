@@ -32,6 +32,7 @@ export const TRANSLATIONS = {
       },
     },
     about: {
+      eyebrow: '01 / Tentang',
       title: 'Tentang Saya',
       subtitle: 'Mengenal lebih dekat latar belakang akademis, minat bidang, dan motivasi saya.',
       bioSubtitle: 'Teknik Informatika UNILA • Angkatan 2024',
@@ -52,12 +53,14 @@ export const TRANSLATIONS = {
       interestsTitle: 'Fokus & Bidang Minat',
     },
     skills: {
+      eyebrow: '02 / Keahlian',
       title: 'Keahlian & Kompetensi',
       subtitle:
         'Bahasa pemrograman, framework, dan kompetensi mata kuliah yang saya pelajari melalui perkuliahan dan proyek nyata.',
       toolsTitle: 'Tools & Lingkungan Kerja',
     },
     projects: {
+      eyebrow: '03 / Proyek',
       title: 'Portofolio Proyek',
       subtitle:
         'Koleksi proyek perangkat lunak yang saya bangun secara mandiri maupun terstruktur untuk mengeksplorasi ilmu komputer praktis.',
@@ -85,15 +88,18 @@ export const TRANSLATIONS = {
       },
     },
     experience: {
+      eyebrow: '04 / Pengalaman',
       title: 'Pengalaman Organisasi',
       subtitle:
         'Pengalaman kepanitiaan dan pelatihan yang melatih kemampuan organisasi, administrasi, serta keahlian teknis saya.',
     },
     education: {
+      eyebrow: '05 / Pendidikan',
       title: 'Riwayat Pendidikan',
       subtitle: 'Riwayat pendidikan yang membentuk cara berpikir logis dan dasar pemahaman akademis saya.',
     },
     contact: {
+      eyebrow: '06 / Kontak',
       title: 'Hubungi Saya',
       subtitle:
         'Silakan hubungi saya untuk berdiskusi tentang proyek kolaborasi, pertanyaan seputar perkuliahan, atau informasi lainnya.',
@@ -166,6 +172,7 @@ export const TRANSLATIONS = {
       },
     },
     about: {
+      eyebrow: '01 / About',
       title: 'About Me',
       subtitle: 'Get to know my academic background, core interests, and motivation.',
       bioSubtitle: 'Informatics Engineering UNILA • Class of 2024',
@@ -186,12 +193,14 @@ export const TRANSLATIONS = {
       interestsTitle: 'Focus & Interests',
     },
     skills: {
+      eyebrow: '02 / Skills',
       title: 'Skills & Competencies',
       subtitle:
         'Programming languages, frameworks, and computer science coursework developed through university studies and real projects.',
       toolsTitle: 'Tools & Environment',
     },
     projects: {
+      eyebrow: '03 / Projects',
       title: 'Project Portfolio',
       subtitle:
         'A collection of software projects I built independently and in teams to explore practical computer science.',
@@ -219,15 +228,18 @@ export const TRANSLATIONS = {
       },
     },
     experience: {
+      eyebrow: '04 / Experience',
       title: 'Organizational Experience',
       subtitle:
         'Committee roles and training programs that shaped my organizational, administrative, and technical skills.',
     },
     education: {
+      eyebrow: '05 / Education',
       title: 'Education',
       subtitle: 'My academic journey that built logical thinking and strong technical foundations.',
     },
     contact: {
+      eyebrow: '06 / Contact',
       title: 'Contact Me',
       subtitle:
         'Feel free to reach out to discuss collaborative projects, coursework questions, or other opportunities.',
