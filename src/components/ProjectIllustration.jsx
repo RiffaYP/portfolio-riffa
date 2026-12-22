@@ -1,5 +1,5 @@
 const SVG_CLASS =
-  'w-full h-32 text-zinc-500/75 dark:text-zinc-400/60 group-hover:text-emerald-600/85 dark:group-hover:text-emerald-400/85 fill-current transition-all duration-300 group-hover:scale-[1.03]';
+  'w-full h-32 text-blue-600/65 dark:text-blue-400/70 group-hover:text-blue-700/90 dark:group-hover:text-sky-300/95 fill-current transition-all duration-300 group-hover:scale-[1.03]';
 
 const ILLUSTRATIONS = {
   1: (

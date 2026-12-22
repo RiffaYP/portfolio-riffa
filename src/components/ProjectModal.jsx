@@ -46,7 +46,7 @@ export default function ProjectModal({ project, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-zinc-950/75 backdrop-blur-sm animate-modal-backdrop"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-slate-950/75 backdrop-blur-sm animate-modal-backdrop"
       onClick={onClose}
       role="presentation"
     >
@@ -55,36 +55,36 @@ export default function ProjectModal({ project, onClose }) {
         aria-modal="true"
         aria-labelledby="project-modal-title"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl max-h-[90dvh] flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-dark-card border border-zinc-200 dark:border-zinc-800 shadow-2xl text-zinc-900 dark:text-zinc-100 animate-modal-panel"
+        className="w-full max-w-2xl max-h-[90dvh] flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-800 shadow-2xl text-slate-900 dark:text-slate-100 animate-modal-panel"
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-zinc-200 dark:border-zinc-800 flex-shrink-0">
+        <div className="flex items-start justify-between gap-4 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex-shrink-0">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2 mb-1.5">
-              <span className="px-2.5 py-0.5 rounded-md text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
+              <span className="px-2.5 py-0.5 rounded-md text-xs font-mono font-medium bg-blue-50 dark:bg-blue-500/12 text-blue-700 dark:text-blue-300 border border-blue-200/70 dark:border-blue-500/25">
                 {project.category}
               </span>
               {project.featured && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-mono font-medium bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-mono font-medium bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-500/30">
                   <Sparkles className="w-3 h-3" />
                   {projectsT.featured}
                 </span>
               )}
               {label && (
-                <span className="px-2.5 py-0.5 rounded-md text-xs font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700">
+                <span className="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                   {label}
                 </span>
               )}
             </div>
             <h3
               id="project-modal-title"
-              className="text-xl sm:text-2xl font-bold font-heading text-zinc-900 dark:text-zinc-50 leading-tight break-words"
+              className="text-xl sm:text-2xl font-bold font-heading text-slate-900 dark:text-white leading-tight break-words"
             >
               {project.title}
             </h3>
             {role && (
-              <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mt-1">
-                {t.roleLabel}: <span className="text-zinc-700 dark:text-zinc-300">{role}</span>
+              <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">
+                {t.roleLabel}: <span className="text-slate-700 dark:text-slate-200">{role}</span>
               </p>
             )}
           </div>
@@ -92,7 +92,7 @@ export default function ProjectModal({ project, onClose }) {
             type="button"
             onClick={onClose}
             aria-label={t.closeAria}
-            className="p-2 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer flex-shrink-0"
+            className="p-2 rounded-lg bg-slate-100 dark:bg-[#0c1426] border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer flex-shrink-0"
           >
             <X className="w-4.5 h-4.5" />
           </button>
@@ -101,10 +101,10 @@ export default function ProjectModal({ project, onClose }) {
         {/* Scrollable Body */}
         <div className="overflow-y-auto overscroll-contain px-4 sm:px-6 py-4 sm:py-5 space-y-5 sm:space-y-6 flex-1">
           {/* Illustration */}
-          <div className="relative overflow-hidden w-full rounded-xl p-3 sm:p-4 bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center [&_svg]:h-24 sm:[&_svg]:h-32">
+          <div className="relative overflow-hidden w-full rounded-xl p-3 sm:p-4 bg-blue-50/75 dark:bg-[#0c1426] border border-blue-100 dark:border-blue-500/20 flex items-center justify-center [&_svg]:h-24 sm:[&_svg]:h-32">
             <div
               aria-hidden="true"
-              className="absolute inset-0 opacity-35 dark:opacity-20 bg-[radial-gradient(circle_at_1px_1px,currentColor_1px,transparent_0)] [background-size:16px_16px] text-zinc-400/60 dark:text-zinc-500/40 pointer-events-none"
+              className="absolute inset-0 opacity-45 dark:opacity-25 bg-[radial-gradient(circle_at_1px_1px,currentColor_1px,transparent_0)] [background-size:16px_16px] text-blue-300/70 dark:text-blue-400/40 pointer-events-none"
             />
             <div className="relative z-10 w-full">
               <ProjectIllustration projectId={project.id} />
@@ -113,10 +113,10 @@ export default function ProjectModal({ project, onClose }) {
 
           {/* Overview */}
           <div>
-            <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-2">
+            <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2">
               {t.overviewTitle}
             </h4>
-            <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
               {desc}
             </p>
           </div>
@@ -124,7 +124,7 @@ export default function ProjectModal({ project, onClose }) {
           {/* Key Features */}
           {features.length > 0 && (
             <div>
-              <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-3 flex items-center gap-1.5">
+              <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-3 flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4" />
                 {t.featuresTitle}
               </h4>
@@ -132,9 +132,9 @@ export default function ProjectModal({ project, onClose }) {
                 {features.map((item, idx) => (
                   <li
                     key={idx}
-                    className="flex items-start gap-2.5 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed"
+                    className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed"
                   >
-                    <span className="mt-2 w-1.5 h-1.5 rounded-full bg-emerald-500 flex-shrink-0" />
+                    <span className="mt-2 w-1.5 h-1.5 rounded-full bg-blue-500 flex-shrink-0" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -144,12 +144,12 @@ export default function ProjectModal({ project, onClose }) {
 
           {/* Technical Highlights */}
           {highlights && (
-            <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800">
-              <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1.5 flex items-center gap-1.5">
+            <div className="p-4 rounded-xl bg-blue-50/50 dark:bg-[#0c1426] border border-blue-100 dark:border-blue-500/20">
+              <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-1.5 flex items-center gap-1.5">
                 <Sparkles className="w-4 h-4" />
                 {t.highlightsTitle}
               </h4>
-              <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+              <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                 {highlights}
               </p>
             </div>
@@ -157,7 +157,7 @@ export default function ProjectModal({ project, onClose }) {
 
           {/* Tech Stack */}
           <div>
-            <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2.5 flex items-center gap-1.5">
+            <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5 flex items-center gap-1.5">
               <Layers className="w-4 h-4" />
               {t.techTitle}
             </h4>
@@ -165,7 +165,7 @@ export default function ProjectModal({ project, onClose }) {
               {project.tech.map((tech, idx) => (
                 <span
                   key={idx}
-                  className="text-xs font-mono font-medium px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200"
+                  className="text-xs font-mono font-medium px-2.5 py-1 rounded-md bg-slate-100 dark:bg-[#0c1426] border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200"
                 >
                   {tech}
                 </span>
@@ -175,14 +175,14 @@ export default function ProjectModal({ project, onClose }) {
         </div>
 
         {/* Footer Actions */}
-        <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 sm:py-4 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950/40 flex-shrink-0">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 sm:py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0c1426]/60 flex-shrink-0">
           <div className="flex flex-wrap items-center gap-2">
             {project.live && (
               <a
                 href={project.live}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-zinc-950 transition-colors inline-flex items-center gap-1.5"
+                className="px-4 py-2 text-xs font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 text-white transition-colors inline-flex items-center gap-1.5 shadow-sm shadow-blue-600/20"
               >
                 {t.openWebsite}
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -193,7 +193,7 @@ export default function ProjectModal({ project, onClose }) {
                 href={project.repo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2 text-xs font-semibold rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-white transition-colors inline-flex items-center gap-1.5"
+                className="px-4 py-2 text-xs font-semibold rounded-lg bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white transition-colors inline-flex items-center gap-1.5"
               >
                 {GITHUB_ICON}
                 {t.openGithub}
@@ -204,7 +204,7 @@ export default function ProjectModal({ project, onClose }) {
                 href={project.video}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2 text-xs font-semibold rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-white transition-colors inline-flex items-center gap-1.5"
+                className="px-4 py-2 text-xs font-semibold rounded-lg bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white transition-colors inline-flex items-center gap-1.5"
               >
                 <Video className="w-3.5 h-3.5" />
                 {t.watchDemo}
@@ -214,7 +214,7 @@ export default function ProjectModal({ project, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="ml-auto px-4 py-2 text-xs font-semibold rounded-lg border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+            className="ml-auto px-4 py-2 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
           >
             {t.close}
           </button>
