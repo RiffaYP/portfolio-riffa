@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Mail, MapPin, Send, Check, Copy } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 import { TRANSLATIONS } from '../data/translations';
@@ -11,13 +11,23 @@ export default function Contact() {
   const [copied, setCopied] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
   const [status, setStatus] = useState(null); // 'success', 'error', or null
+  const copyTimerRef = useRef(null);
+  const statusTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      if (statusTimerRef.current) clearTimeout(statusTimerRef.current);
+    };
+  }, []);
 
   const handleCopyEmail = async () => {
     try {
       if (!navigator.clipboard?.writeText) return;
       await navigator.clipboard.writeText(PROFILE.email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
     } catch {
       // Abaikan jika izin clipboard ditolak browser
     }
@@ -26,6 +36,7 @@ export default function Contact() {
   const handleInputChange = (e) => {
     const { id, value } = e.target;
     setFormData((prev) => ({ ...prev, [id]: value }));
+    if (status === 'error') setStatus(null);
   };
 
   const handleSubmit = (e) => {
@@ -55,7 +66,8 @@ export default function Contact() {
     // Tampilkan notifikasi setelah memicu pengalihan mailto
     setStatus('success');
     setFormData({ name: '', email: '', subject: '', message: '' });
-    setTimeout(() => setStatus(null), 5000);
+    if (statusTimerRef.current) clearTimeout(statusTimerRef.current);
+    statusTimerRef.current = setTimeout(() => setStatus(null), 5000);
   };
 
   return (
@@ -227,7 +239,7 @@ export default function Contact() {
                         id="name"
                         value={formData.name}
                         onChange={handleInputChange}
-                        className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0c1426] border border-slate-300 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-colors"
+                        className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0c1426] border border-slate-300 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-base sm:text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-colors"
                         placeholder={t.namePlaceholder}
                         required
                       />
@@ -241,7 +253,7 @@ export default function Contact() {
                         id="email"
                         value={formData.email}
                         onChange={handleInputChange}
-                        className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0c1426] border border-slate-300 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-colors"
+                        className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0c1426] border border-slate-300 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-base sm:text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-colors"
                         placeholder={t.emailPlaceholder}
                         required
                       />
@@ -257,7 +269,7 @@ export default function Contact() {
                       id="subject"
                       value={formData.subject}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0c1426] border border-slate-300 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-colors"
+                      className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0c1426] border border-slate-300 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-base sm:text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-colors"
                       placeholder={t.subjectPlaceholder}
                     />
                   </div>
@@ -271,7 +283,7 @@ export default function Contact() {
                       rows="5"
                       value={formData.message}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0c1426] border border-slate-300 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-colors resize-none"
+                      className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0c1426] border border-slate-300 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-base sm:text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-colors resize-none"
                       placeholder={t.messagePlaceholder}
                       required
                     />
@@ -279,12 +291,19 @@ export default function Contact() {
 
                   {/* Status Messages */}
                   {status === 'success' && (
-                    <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 text-xs sm:text-sm font-medium">
+                    <div
+                      role="status"
+                      aria-live="polite"
+                      className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 text-xs sm:text-sm font-medium"
+                    >
                       {t.successMessage}
                     </div>
                   )}
                   {status === 'error' && (
-                    <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/25 text-red-700 dark:text-red-400 text-xs sm:text-sm font-medium">
+                    <div
+                      role="alert"
+                      className="p-4 rounded-xl bg-red-500/10 border border-red-500/25 text-red-700 dark:text-red-400 text-xs sm:text-sm font-medium"
+                    >
                       {t.errorMessage}
                     </div>
                   )}

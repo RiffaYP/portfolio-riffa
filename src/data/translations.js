@@ -125,7 +125,7 @@ export const TRANSLATIONS = {
       bodyEmail: 'Alamat Email',
       bodyMessage: 'Pesan',
       successMessage:
-        '✅ Aplikasi email Anda telah dibuka dengan pesan yang sudah terisi. Silakan kirim dari aplikasi email Anda atau salin alamat email di sebelah kiri.',
+        '✅ Aplikasi email Anda telah dibuka dengan pesan yang sudah terisi. Silakan kirim dari aplikasi email Anda atau salin alamat email pada bagian Informasi Kontak.',
       errorMessage: '❌ Harap lengkapi semua kolom formulir yang wajib diisi.',
       submitButton: 'Kirim Pesan',
     },
@@ -265,7 +265,7 @@ export const TRANSLATIONS = {
       bodyEmail: 'Email Address',
       bodyMessage: 'Message',
       successMessage:
-        '✅ Your email app has been opened with a pre-filled message. Please send it from your email client or copy the email address on the left.',
+        '✅ Your email app has been opened with a pre-filled message. Please send it from your email client or copy the email address in the Contact Information section.',
       errorMessage: '❌ Please complete all required form fields.',
       submitButton: 'Send Message',
     },
