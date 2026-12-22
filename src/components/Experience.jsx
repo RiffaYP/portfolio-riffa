@@ -49,12 +49,12 @@ export default function Experience() {
                 return (
                   <div
                     key={exp.id}
-                    className={`relative flex flex-col md:flex-row items-start md:items-center ${
+                    className={`relative flex flex-col md:flex-row md:justify-between items-start md:items-center ${
                       isEven ? 'md:flex-row-reverse' : ''
                     }`}
                   >
                     {/* Timeline Badge (Circle) */}
-                    <div className="absolute left-5 md:left-1/2 w-10 h-10 rounded-full bg-blue-50 dark:bg-[#0c1426] border border-blue-200 dark:border-blue-500/35 flex items-center justify-center -translate-x-1/2 z-10 shadow-xs">
+                    <div className="absolute left-5 md:left-1/2 top-5 md:top-1/2 w-10 h-10 rounded-full bg-blue-50 dark:bg-[#0c1426] border border-blue-200 dark:border-blue-500/35 flex items-center justify-center -translate-x-1/2 md:-translate-y-1/2 z-10 shadow-xs">
                       <span className="text-blue-600 dark:text-blue-400">{EXPERIENCE_ICONS[exp.iconKey]}</span>
                     </div>
 
