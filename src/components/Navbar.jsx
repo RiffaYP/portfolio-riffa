@@ -55,7 +55,7 @@ export default function Navbar() {
         <div
           aria-hidden="true"
           onClick={() => setIsOpen(false)}
-          className="lg:hidden fixed inset-0 z-40 bg-zinc-950/40 backdrop-blur-[1px]"
+          className="lg:hidden fixed inset-0 z-40 bg-slate-950/50 backdrop-blur-[1px]"
         />
       )}
       <nav
@@ -68,7 +68,7 @@ export default function Navbar() {
         {/* Scroll Progress Bar */}
         <div className="absolute top-0 left-0 right-0 h-0.5 bg-transparent pointer-events-none" aria-hidden="true">
           <div
-            className="h-full w-full bg-emerald-500 origin-left transition-transform duration-150 ease-out"
+            className="h-full w-full bg-blue-500 origin-left transition-transform duration-150 ease-out"
             style={{ transform: `scaleX(${scrollProgress / 100})` }}
           />
         </div>
@@ -80,14 +80,14 @@ export default function Navbar() {
               <a
                 href="#home"
                 onClick={(e) => handleNavClick(e, '#home')}
-                className="flex items-center space-x-2.5 group rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-4 dark:focus-visible:ring-offset-dark-bg"
+                className="flex items-center space-x-2.5 group rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-4 dark:focus-visible:ring-offset-dark-bg"
               >
-                <div className="w-9 h-9 rounded-lg bg-zinc-900 dark:bg-zinc-100 flex items-center justify-center font-heading font-extrabold text-white dark:text-zinc-950 text-sm tracking-tight group-hover:bg-emerald-600 dark:group-hover:bg-emerald-400 transition-colors">
+                <div className="w-9 h-9 rounded-lg bg-blue-600 group-hover:bg-blue-700 dark:group-hover:bg-blue-500 flex items-center justify-center font-heading font-extrabold text-white text-sm tracking-tight shadow-sm shadow-blue-600/25 transition-colors">
                   {PROFILE.initials}
                 </div>
-                <span className="font-heading font-bold text-lg tracking-tight text-zinc-900 dark:text-zinc-100">
+                <span className="font-heading font-bold text-lg tracking-tight text-slate-900 dark:text-white">
                   {PROFILE.brand}
-                  <span className="text-emerald-600 dark:text-emerald-400">.</span>
+                  <span className="text-blue-600 dark:text-blue-400">.</span>
                 </span>
               </a>
             </div>
@@ -102,10 +102,10 @@ export default function Navbar() {
                     href={link.href}
                     aria-current={isActive ? 'location' : undefined}
                     onClick={(e) => handleNavClick(e, link.href)}
-                    className={`px-3.5 py-1.5 rounded-lg text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
+                    className={`px-3.5 py-1.5 rounded-lg text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                       isActive
-                        ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 font-semibold'
-                        : 'font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
+                        ? 'text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-500/15 font-semibold'
+                        : 'font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                     }`}
                   >
                     {link.label[lang]}
@@ -121,7 +121,7 @@ export default function Navbar() {
                 onClick={toggleLang}
                 aria-label={t.toggleLangLabel}
                 title={t.toggleLangLabel}
-                className="px-2.5 py-2 rounded-lg text-xs font-mono font-bold tracking-wide bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                className="px-2.5 py-2 rounded-lg text-xs font-mono font-bold tracking-wide bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-blue-400 dark:hover:border-blue-500/50 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
               >
                 {lang === 'id' ? 'ID' : 'EN'}
               </button>
@@ -131,12 +131,12 @@ export default function Navbar() {
                 onClick={toggleTheme}
                 aria-label={themeLabel}
                 title={themeLabel}
-                className="p-2 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                className="p-2 rounded-lg bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-blue-400 dark:hover:border-blue-500/50 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
               >
                 {isDark ? (
-                  <Sun className="w-4.5 h-4.5" />
+                  <Sun className="w-4.5 h-4.5 text-amber-400" />
                 ) : (
-                  <Moon className="w-4.5 h-4.5" />
+                  <Moon className="w-4.5 h-4.5 text-slate-700" />
                 )}
               </button>
 
@@ -145,7 +145,7 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => setIsOpen(!isOpen)}
-                  className="p-2 rounded-lg text-zinc-700 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 transition-colors cursor-pointer"
+                  className="p-2 rounded-lg text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors cursor-pointer"
                   aria-label={t.toggleMenu}
                   aria-expanded={isOpen}
                 >
@@ -159,11 +159,11 @@ export default function Navbar() {
         {/* Mobile Drawer */}
         <div
           aria-hidden={!isOpen}
-          className={`lg:hidden absolute top-full left-0 w-full max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-b border-zinc-200 dark:border-zinc-800 transition-all duration-200 ease-out origin-top ${
+          className={`lg:hidden absolute top-full left-0 w-full max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-b border-slate-200 dark:border-slate-800 transition-all duration-200 ease-out origin-top ${
             isOpen ? 'opacity-100 transform scale-y-100' : 'opacity-0 transform scale-y-0 pointer-events-none'
           }`}
         >
-          <div className="px-4 pt-2 pb-5 space-y-1 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md">
+          <div className="px-4 pt-2 pb-5 space-y-1 bg-white/95 dark:bg-[#0a101f]/95 backdrop-blur-md">
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
               return (
@@ -173,10 +173,10 @@ export default function Navbar() {
                   tabIndex={isOpen ? 0 : -1}
                   aria-current={isActive ? 'location' : undefined}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className={`block px-4 py-2.5 rounded-lg text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
+                  className={`block px-4 py-2.5 rounded-lg text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                     isActive
-                      ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-semibold'
-                      : 'font-medium text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-100'
+                      ? 'bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 font-semibold'
+                      : 'font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white'
                   }`}
                 >
                   {link.label[lang]}
