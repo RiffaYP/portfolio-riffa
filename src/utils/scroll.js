@@ -7,7 +7,7 @@ export function scrollToSection(href, offset = 88) {
 
   const bodyRect = document.body.getBoundingClientRect().top;
   const elementRect = element.getBoundingClientRect().top;
-  const offsetPosition = elementRect - bodyRect - offset;
+  const offsetPosition = Math.max(0, elementRect - bodyRect - offset);
 
   window.scrollTo({
     top: offsetPosition,
