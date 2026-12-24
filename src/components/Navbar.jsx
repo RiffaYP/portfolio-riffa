@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Menu, X, Sun, Moon } from 'lucide-react';
 import { NAV_LINKS, PROFILE } from '../data/portfolio';
 import { TRANSLATIONS } from '../data/translations';
@@ -11,6 +11,7 @@ const SECTION_IDS = NAV_LINKS.map((link) => link.id);
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const pendingScrollHrefRef = useRef(null);
   const [scrolled, setScrolled] = useState(() =>
     typeof window !== 'undefined' ? window.scrollY > 20 : false
   );
@@ -42,6 +43,11 @@ export default function Navbar() {
     window.addEventListener('resize', handleResize, { passive: true });
     return () => {
       document.body.style.overflow = previousOverflow;
+      if (pendingScrollHrefRef.current) {
+        const targetHref = pendingScrollHrefRef.current;
+        pendingScrollHrefRef.current = null;
+        window.requestAnimationFrame(() => scrollToSection(targetHref));
+      }
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('resize', handleResize);
     };
@@ -49,7 +55,11 @@ export default function Navbar() {
 
   const handleNavClick = (e, href) => {
     e.preventDefault();
-    setIsOpen(false);
+    if (isOpen) {
+      pendingScrollHrefRef.current = href;
+      setIsOpen(false);
+      return;
+    }
     scrollToSection(href);
   };
 
