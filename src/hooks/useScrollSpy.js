@@ -42,8 +42,15 @@ export function useScrollSpy(sectionIds) {
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     window.addEventListener('resize', scheduleUpdate, { passive: true });
 
+    let resizeObserver;
+    if (typeof ResizeObserver !== 'undefined' && document.body) {
+      resizeObserver = new ResizeObserver(() => scheduleUpdate());
+      resizeObserver.observe(document.body);
+    }
+
     return () => {
       if (frameId) window.cancelAnimationFrame(frameId);
+      if (resizeObserver) resizeObserver.disconnect();
       window.removeEventListener('scroll', scheduleUpdate);
       window.removeEventListener('resize', scheduleUpdate);
     };
