@@ -80,9 +80,12 @@ export default function Contact() {
         {/* Section Header */}
         <Reveal>
           <div className="max-w-3xl mb-10 sm:mb-12">
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-3">
-              {t.eyebrow}
-            </p>
+            <div className="flex items-center gap-3 mb-3">
+              <span className="h-px w-6 bg-blue-600 dark:bg-blue-400" aria-hidden="true" />
+              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400 tabular-nums">
+                {t.eyebrow}
+              </p>
+            </div>
             <h2 className="text-3xl sm:text-4xl font-bold font-heading tracking-tight text-slate-900 dark:text-white">
               {t.title}
             </h2>
@@ -102,7 +105,7 @@ export default function Contact() {
               </h3>
 
               {/* Email Card */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-dark-card border border-slate-200/90 dark:border-slate-800 shadow-sm dark:shadow-none flex items-center justify-between gap-3 group">
+              <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-dark-card border border-slate-200/95 dark:border-slate-800 card-depth flex items-center justify-between gap-3 group">
                 <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
                   <div className="p-2.5 sm:p-3 bg-blue-50 dark:bg-blue-500/12 border border-blue-100 dark:border-blue-500/20 rounded-xl text-blue-600 dark:text-blue-400 flex-shrink-0">
                     <Mail className="w-5 h-5" />
@@ -136,7 +139,7 @@ export default function Contact() {
                 href={PROFILE.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-dark-card border border-slate-200/90 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-500/45 shadow-sm dark:shadow-none flex items-center gap-3 sm:gap-4 transition-colors group"
+                className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-dark-card border border-slate-200/95 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-500/45 card-depth flex items-center gap-3 sm:gap-4 transition-colors group"
               >
                 <div className="p-2.5 sm:p-3 bg-blue-50 dark:bg-blue-500/12 border border-blue-100 dark:border-blue-500/20 rounded-xl text-blue-600 dark:text-blue-400 flex items-center justify-center flex-shrink-0">
                   <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current" aria-hidden="true">
@@ -158,7 +161,7 @@ export default function Contact() {
                 href={PROFILE.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-dark-card border border-slate-200/90 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-500/45 shadow-sm dark:shadow-none flex items-center gap-3 sm:gap-4 transition-colors group"
+                className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-dark-card border border-slate-200/95 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-500/45 card-depth flex items-center gap-3 sm:gap-4 transition-colors group"
               >
                 <div className="p-2.5 sm:p-3 bg-blue-50 dark:bg-blue-500/12 border border-blue-100 dark:border-blue-500/20 rounded-xl text-blue-600 dark:text-blue-400 flex items-center justify-center flex-shrink-0">
                   <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current" aria-hidden="true">
@@ -180,7 +183,7 @@ export default function Contact() {
                 href={PROFILE.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-dark-card border border-slate-200/90 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-500/45 shadow-sm dark:shadow-none flex items-center gap-3 sm:gap-4 transition-colors group"
+                className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-dark-card border border-slate-200/95 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-500/45 card-depth flex items-center gap-3 sm:gap-4 transition-colors group"
               >
                 <div className="p-2.5 sm:p-3 bg-blue-50 dark:bg-blue-500/12 border border-blue-100 dark:border-blue-500/20 rounded-xl text-blue-600 dark:text-blue-400 flex items-center justify-center flex-shrink-0">
                   <svg viewBox="0 0 24 24" className="w-5 h-5 fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -200,7 +203,7 @@ export default function Contact() {
               </a>
 
               {/* Location Card */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-dark-card border border-slate-200/90 dark:border-slate-800 shadow-sm dark:shadow-none flex items-center gap-3 sm:gap-4">
+              <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-dark-card border border-slate-200/95 dark:border-slate-800 card-depth flex items-center gap-3 sm:gap-4">
                 <div className="p-2.5 sm:p-3 bg-blue-50 dark:bg-blue-500/12 border border-blue-100 dark:border-blue-500/20 rounded-xl text-blue-600 dark:text-blue-400 flex-shrink-0">
                   <MapPin className="w-5 h-5" />
                 </div>
@@ -215,7 +218,7 @@ export default function Contact() {
               </div>
 
               {/* Campus Address Note */}
-              <div className="p-4 rounded-xl bg-blue-50/50 dark:bg-[#0c1426] border border-blue-100 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              <div className="p-4 rounded-xl bg-blue-50/50 dark:bg-[#0c1426] border border-blue-100 dark:border-slate-800 border-l-2 border-l-blue-500/60 dark:border-l-blue-400/50 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                 {PROFILE.location} — {PROFILE.campusAddress}
               </div>
 
@@ -223,7 +226,7 @@ export default function Contact() {
 
             {/* Form (Right) */}
             <div className="lg:col-span-7">
-              <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-dark-card border border-slate-200/90 dark:border-slate-800 shadow-sm dark:shadow-none">
+              <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-dark-card border border-slate-200/95 dark:border-slate-800 card-depth">
                 <h3 className="text-xl font-bold font-heading text-slate-900 dark:text-white mb-6">
                   {t.formTitle}
                 </h3>
