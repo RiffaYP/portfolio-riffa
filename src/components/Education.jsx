@@ -23,9 +23,12 @@ export default function Education() {
         {/* Section Header */}
         <Reveal>
           <div className="max-w-3xl mb-10 sm:mb-12">
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-3">
-              {t.eyebrow}
-            </p>
+            <div className="flex items-center gap-3 mb-3">
+              <span className="h-px w-6 bg-blue-600 dark:bg-blue-400" aria-hidden="true" />
+              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400 tabular-nums">
+                {t.eyebrow}
+              </p>
+            </div>
             <h2 className="text-3xl sm:text-4xl font-bold font-heading tracking-tight text-slate-900 dark:text-white">
               {t.title}
             </h2>
@@ -41,7 +44,7 @@ export default function Education() {
             {EDUCATIONS.map((edu) => (
               <div
                 key={edu.id}
-                className="p-6 sm:p-8 rounded-2xl bg-slate-50/70 dark:bg-dark-card border border-slate-200/90 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-500/45 shadow-sm dark:shadow-none flex flex-col justify-between transition-colors"
+                className="p-6 sm:p-8 rounded-2xl bg-slate-50/80 dark:bg-dark-card border border-slate-200/95 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-500/45 card-depth flex flex-col justify-between transition-colors"
               >
                 <div>
                   {/* Card Header */}
@@ -65,7 +68,7 @@ export default function Education() {
                     <div className="text-sm font-semibold text-slate-800 dark:text-slate-200">
                       {edu.degree[lang]}
                     </div>
-                    <div className="flex flex-wrap items-center gap-y-1 gap-x-4 text-xs font-mono text-slate-500 dark:text-slate-400">
+                    <div className="flex flex-wrap items-center gap-y-1 gap-x-4 text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">
                       <span className="flex items-center">
                         <Calendar className="w-3.5 h-3.5 mr-1" />
                         {edu.period[lang]}

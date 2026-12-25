@@ -23,9 +23,12 @@ export default function Experience() {
         {/* Section Header */}
         <Reveal>
           <div className="max-w-3xl mb-10 sm:mb-12">
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-3">
-              {t.eyebrow}
-            </p>
+            <div className="flex items-center gap-3 mb-3">
+              <span className="h-px w-6 bg-blue-600 dark:bg-blue-400" aria-hidden="true" />
+              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400 tabular-nums">
+                {t.eyebrow}
+              </p>
+            </div>
             <h2 className="text-3xl sm:text-4xl font-bold font-heading tracking-tight text-slate-900 dark:text-white">
               {t.title}
             </h2>
@@ -62,12 +65,12 @@ export default function Experience() {
                     <div className="w-full md:w-1/2 hidden md:block" />
 
                     {/* Experience Card */}
-                    <div className="w-[calc(100%-3rem)] md:w-[calc(50%-2rem)] ml-12 md:ml-0 p-5 sm:p-6 rounded-2xl bg-white dark:bg-dark-card border border-slate-200/90 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-500/45 shadow-sm dark:shadow-none transition-colors">
+                    <div className="w-[calc(100%-3rem)] md:w-[calc(50%-2rem)] ml-12 md:ml-0 p-5 sm:p-6 rounded-2xl bg-white dark:bg-dark-card border border-slate-200/95 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-500/45 card-depth transition-colors">
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <span className="text-[11px] font-mono font-medium uppercase tracking-wider px-2.5 py-1 rounded-md bg-blue-50 dark:bg-blue-500/12 text-blue-700 dark:text-blue-300 border border-blue-200/70 dark:border-blue-500/25">
                           {exp.type[lang]}
                         </span>
-                        <div className="flex items-center text-xs font-mono text-slate-500 dark:text-slate-400">
+                        <div className="flex items-center text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">
                           <Calendar className="w-3.5 h-3.5 mr-1" />
                           {exp.period}
                         </div>
@@ -91,7 +94,7 @@ export default function Experience() {
                       </ul>
 
                       {exp.alignment?.[lang] && (
-                        <p className="pt-3 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 leading-relaxed italic">
+                        <p className="mt-4 pl-3 border-l-2 border-blue-500/60 dark:border-blue-400/50 text-xs text-slate-600 dark:text-slate-400 leading-relaxed italic">
                           {exp.alignment[lang]}
                         </p>
                       )}
