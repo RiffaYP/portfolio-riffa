@@ -47,9 +47,12 @@ export default function Projects() {
         {/* Section Header */}
         <Reveal>
           <div className="max-w-3xl mb-8 sm:mb-10">
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-3">
-              {t.eyebrow}
-            </p>
+            <div className="flex items-center gap-3 mb-3">
+              <span className="h-px w-6 bg-blue-600 dark:bg-blue-400" aria-hidden="true" />
+              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400 tabular-nums">
+                {t.eyebrow}
+              </p>
+            </div>
             <h2 className="text-3xl sm:text-4xl font-bold font-heading tracking-tight text-slate-900 dark:text-white">
               {t.title}
             </h2>
@@ -80,7 +83,7 @@ export default function Projects() {
                 >
                   <span>{cat.label[lang]}</span>
                   <span
-                    className={`px-1.5 py-0.5 rounded text-xs font-mono leading-none ${
+                    className={`px-1.5 py-0.5 rounded text-xs font-mono tabular-nums leading-none ${
                       isSelected
                         ? 'bg-white/20 text-white'
                         : 'bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
@@ -106,7 +109,7 @@ export default function Projects() {
               return (
                 <article
                   key={project.id}
-                  className="p-5 sm:p-6 rounded-2xl bg-slate-50/70 dark:bg-dark-card border border-slate-200/90 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-500/45 shadow-sm dark:shadow-none hover:shadow-md dark:hover:shadow-none flex flex-col justify-between transition-all duration-200 group"
+                  className="p-5 sm:p-6 rounded-2xl bg-slate-50/80 dark:bg-dark-card border border-slate-200/95 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-500/45 card-depth flex flex-col justify-between transition-all duration-200 group"
                 >
                   <div>
                     {/* Illustration Frame */}

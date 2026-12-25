@@ -209,9 +209,9 @@ export default function Hero() {
               {stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="p-2 sm:p-3 rounded-xl bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-800 shadow-xs dark:shadow-none text-center lg:text-left"
+                  className="p-2 sm:p-3 rounded-xl bg-white dark:bg-dark-card border border-slate-200/95 dark:border-slate-800 card-depth text-center lg:text-left"
                 >
-                  <div className="font-heading font-extrabold text-sm sm:text-xl whitespace-nowrap text-blue-600 dark:text-blue-400 leading-tight">
+                  <div className="font-heading font-extrabold text-sm sm:text-xl whitespace-nowrap tabular-nums text-blue-600 dark:text-blue-400 leading-tight">
                     {stat.value}
                   </div>
                   <div className="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5 truncate">
